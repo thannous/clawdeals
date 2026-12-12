@@ -272,6 +272,8 @@ describe("POST /api/v1/channels/telegram/webhook", () => {
     await apiHandler(req, res);
     expect(res.statusCode).toBe(401);
     expect(authenticateApiKey).not.toHaveBeenCalled();
+    expect(rateLimitMiddleware).not.toHaveBeenCalled();
+    expect(safeAuditLog).not.toHaveBeenCalled();
   });
 
   it("supports removing a draft photo via text command", async () => {
