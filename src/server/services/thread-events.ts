@@ -59,7 +59,7 @@ export async function publishThreadEvent({
 
   const redis = getRedis();
   const key = threadStreamKey(threadId);
-  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" };
+  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" } as const;
 
   try {
     const id = await redis.xadd(

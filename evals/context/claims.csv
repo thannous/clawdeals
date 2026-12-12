@@ -1,0 +1,1515 @@
+file_id,start_line,end_line,class,source_or_reason
+1,1,2,R,.agents/react-doctor/SKILL.md
+1,3,3,J,Scanner choice depends on the review scope.
+2,1,11,J,"Optional diagnostic scope, installation authority and interpretation of findings."
+3,1,7,J,"User intent, provenance review and install scope."
+3,8,9,J,Discovery relevance and upstream choice.
+3,10,11,J,Assess trust and fit independently of popularity.
+3,12,12,J,Installation scope requires informed authorization.
+4,1,177,J,Third-party terms travel with the vendored content. No project implementation rule.
+5,1,10,J,Scope and visual direction.
+5,11,14,J,"Brief, audience and content selection."
+5,15,35,J,"Hierarchy, type, line length exceptions, labels and motion depend on actual layout."
+5,36,56,J,Style defaults and plan format are subjective design choices.
+5,57,60,J,Visual critique and accessibility beyond eslint.config.mjs jsx-a11y checks.
+5,61,71,J,"UX copy, tone, error recovery and language consistency."
+6,1,7,J,Use only the relevant Redis guidance.
+6,8,9,E,scripts/verify-local.mjs hook covers committed credentials. Runtime secret handling requires review.
+6,10,20,R,Redis reference directory index.
+6,21,21,J,"Provider, environment and write authorization."
+7,1,8,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+7,9,15,J,Workload-specific use cases and cost tradeoffs.
+7,16,20,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+7,21,49,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+8,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+8,7,11,J,Workload-specific use cases and cost tradeoffs.
+8,12,17,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+8,18,43,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+9,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+9,7,18,J,Select atomic scopes and bound script costs.
+9,19,124,R,src/server/rate-limit/token-bucket.ts and src/server/sse/connections.ts implement atomic scripts.
+10,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+10,7,13,J,Workload-specific use cases and cost tradeoffs.
+10,14,58,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+10,59,64,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+11,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+11,7,13,J,Workload-specific use cases and cost tradeoffs.
+11,14,17,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+11,18,71,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+12,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+12,7,13,J,Workload-specific use cases and cost tradeoffs.
+12,14,19,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+12,20,133,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+13,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+13,7,13,J,Workload-specific use cases and cost tradeoffs.
+13,14,19,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+13,20,72,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+14,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+14,7,13,J,Workload-specific use cases and cost tradeoffs.
+14,14,19,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+14,20,87,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+15,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+15,7,13,J,Workload-specific use cases and cost tradeoffs.
+15,14,19,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+15,20,126,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+16,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+16,7,14,J,Select a stream or queue by delivery requirements.
+16,15,20,R,src/server/config/sse.ts and src/server/sse/store.ts cap streams and TTL.
+16,21,196,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+17,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+17,7,13,J,Workload-specific use cases and cost tradeoffs.
+17,14,19,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+17,20,73,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+18,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+18,7,14,J,Workload-specific use cases and cost tradeoffs.
+18,15,48,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+18,49,55,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+19,1,27,R,package.json and src/server/redis/upstash.ts.
+19,28,36,R,.env.example and src/server/rate-limit/upstash.ts.
+19,37,99,R,Vendored Redis reference file index.
+19,100,127,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+19,128,164,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+19,165,167,E,scripts/verify-local.mjs hook covers committed credentials. Runtime secret handling requires review.
+19,168,168,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+19,169,169,E,tsconfig.json and src/server/redis/upstash.ts.
+19,170,170,E,src/server/redis/upstash.ts and upstash.typecheck.ts constrain direct SET expiration. TTL values are call-specific.
+19,171,173,J,Batch independence and key names depend on access patterns.
+19,174,183,R,Link index for SDK documentation.
+20,1,13,J,No migration from this client is active.
+20,14,155,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+20,156,163,J,Migration only if replacing a different client.
+21,1,18,J,No migration from this client is active.
+21,19,196,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+21,197,205,J,Migration only if replacing a different client.
+22,1,6,E,src/server/redis/upstash.ts and upstash.typecheck.ts constrain direct SET expiration. TTL values are call-specific.
+22,7,13,J,"Select cache/session data, invalidation and renewal by use case."
+22,14,37,R,src/server/services/installation-scopes-cache.ts cache-aside and eviction.
+22,38,58,J,Write-through consistency depends on the authoritative data store.
+23,1,4,E,src/server/idempotency/middleware.ts uses expiring NX and durable records. Owner-checked unlock remains uncovered.
+23,5,6,J,"Renewal, fencing and persistence depend on the protected operation."
+23,7,49,E,Illustrative token-checked release. No generic lock API here; current advisory unlock is unconditional.
+23,50,50,J,Deployment requires workload-specific validation.
+24,1,134,J,Hypothetical leaderboard model and tie policy; no Redis leaderboard in this app.
+25,1,19,J,Window and provider choices. The app uses a Lua token bucket.
+25,20,187,R,src/server/rate-limit/token-bucket.ts owns active behavior. Alternative examples use other packages.
+26,1,6,E,src/server/redis/upstash.ts and upstash.typecheck.ts constrain direct SET expiration. TTL values are call-specific.
+26,7,20,J,"Select cache/session data, invalidation and renewal by use case."
+26,21,64,E,src/server/redis/upstash.ts and upstash.typecheck.ts constrain direct SET expiration. TTL values are call-specific.
+26,65,217,J,Session renewal and sign-out semantics depend on app policy. See src/server/services/oauth-access-tokens.ts.
+27,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+27,7,13,J,Workload-specific use cases and cost tradeoffs.
+27,14,18,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+27,19,76,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+28,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+28,7,13,J,Workload-specific use cases and cost tradeoffs.
+28,14,20,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+28,21,133,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+29,1,20,J,Fail-open policy depends on the caller.
+29,21,61,R,src/server/redis/upstash.ts configures bounded timeouts and disables retries.
+29,62,82,R,src/server/redis/upstash.ts creates an AbortSignal per request.
+30,1,19,J,Dependencies and memory limits govern batch size.
+30,20,58,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+30,59,105,J,Batch size and execution order depend on workload.
+31,1,14,J,"Region selection, latency targets and provider spend."
+32,1,6,E,src/server/redis/upstash.ts and upstash.typecheck.ts constrain direct SET expiration. TTL values are call-specific.
+32,7,13,J,"Select cache/session data, invalidation and renewal by use case."
+32,14,32,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+33,1,6,J,Provider selection; this app uses HTTP.
+33,7,99,R,package.json and @upstash/redis transport. TCP examples are external.
+34,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+34,7,14,J,Workload-specific use cases and cost tradeoffs.
+34,15,234,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+35,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+35,7,12,J,Workload-specific use cases and cost tradeoffs.
+35,13,76,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+36,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+36,7,13,J,Workload-specific use cases and cost tradeoffs.
+36,14,165,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+37,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+37,7,14,J,Workload-specific use cases and cost tradeoffs.
+37,15,278,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+38,1,6,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+38,7,14,J,Redis Search is unused in the application.
+38,15,83,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+38,84,111,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+38,112,128,J,Search consistency and refresh latency are workload decisions.
+38,129,155,R,@upstash/redis package types and implementation in node_modules/@upstash/redis.
+39,1,73,R,Upstream release snapshot; installed dependencies are in package-lock.json.
+40,1,18,J,"Activation, version and provenance judgments."
+40,19,20,J,Check source versions and migration boundaries. RLS and grants are separately enforced.
+40,21,30,J,"Query, schema or operational review scope."
+40,31,43,R,Index of references/_sections.md.
+40,44,68,R,Upstream reference file layout and links.
+41,1,14,J,Authoring and pedagogical choices.
+41,15,25,E,"Upstream reference template only, removed with pack."
+41,26,58,J,"Metric validity, runnable context and naming."
+41,59,78,J,Code style and intent.
+41,79,87,E,Fence language conventions only for retired authoring format.
+41,88,155,J,"Example scope, impact and source quality."
+41,156,162,J,Reviewer judgment.
+41,163,165,E,Example counts and links only for retired upstream authoring checks.
+41,166,168,J,Naming and tradeoffs.
+41,169,170,E,Upstream checks depend on a package absent from this copy.
+42,1,39,J,Upstream prioritization of SQL examples.
+43,1,34,R,Template for vendored SQL examples.
+44,1,55,J,"Select search strategy by language, match semantics and measured query plans."
+45,1,49,J,GIN vs expression indexes depend on operators and data shape.
+46,1,46,J,"Deployment pool lifetime, budget and load."
+47,1,44,J,Set provider and role limits from resource headroom.
+48,1,41,J,Connection model varies by runtime. src/server/db/neon.ts owns the app transport.
+49,1,46,J,"Pooler mode, version and driver determine protocol support."
+50,1,54,J,"Batch size, transactional boundaries and import constraints."
+51,1,53,J,Avoiding N+1 depends on query semantics and measured latency.
+52,1,50,J,"Cursor stability, sorting and pagination behavior are endpoint-specific."
+53,1,50,R,src/server/db/neon-client.ts emits ON CONFLICT for upserts.
+54,1,56,J,Coordination scope and transaction lifetime.
+55,1,68,J,Lock order requires a defined multi-resource transaction.
+56,1,50,J,Transaction boundaries and timeout budget are operation-specific.
+57,1,54,R,supabase/migrations/20261119010000_protected_checkout_v1.sql SKIP LOCKED claim.
+58,1,45,J,"Determine safe representative queries, load and plan interpretation."
+59,1,55,J,Provider extension access and operational monitoring policy.
+60,1,55,J,Select maintenance windows and thresholds from workload.
+61,1,44,J,Index order and selectivity need query plans.
+62,1,40,J,Balance heap reads and write/storage cost on measured workloads.
+63,1,48,J,Choose operator class and access method from actual queries.
+64,1,43,J,Filtering and join indexes require workload and selectivity review.
+65,1,45,J,Predicate selectivity and plan compatibility.
+66,1,18,E,scripts/lint-migration-grants.mjs rejects unsupported ADD CONSTRAINT IF NOT EXISTS in checked migrations.
+66,19,64,J,Choose an idempotency strategy for each DDL action.
+66,65,80,R,pg_constraint catalog query example.
+67,1,46,J,"Data domain, compatibility and range dictate type choices."
+68,1,43,J,"Foreign-key coverage is inspectable, need depends on query plans, size and redundancy."
+68,44,59,R,Catalog query example. No blanket index mandate.
+69,1,9,J,Blanket identifier restrictions conflict with quoted names in scripts/lint-migration-grants.test.mjs.
+69,10,29,R,scripts/lint-migration-grants.mjs unquote preserves quoted case and folds unquoted names.
+69,30,55,J,Choose conventions compatible with existing identifiers.
+70,1,55,J,Partitioning and retention policy depend on load and access paths.
+71,1,61,J,"Key distribution, external ID compatibility and provider support."
+72,1,23,E,scripts/check-db-grants.mjs and src/server/db/neon.ts enforce selected grants and runtime role restrictions.
+72,24,45,J,Mapping exact actions to roles requires business authorization review.
+72,46,54,E,scripts/check-db-grants.mjs checks effective access including public grants.
+73,1,26,E,scripts/lint-migration-grants.mjs and scripts/check-db-grants.mjs enforce public-table RLS.
+73,27,50,J,Example current_setting and auth.uid() policies differ from the server role in scripts/migration/authorization-review.mjs.
+74,1,29,J,"Policy rewrites depend on tenant model, indexes and plan."
+74,30,48,J,Supabase auth.uid() is not a universal Neon policy.
+74,49,56,E,scripts/migration/authorization-review.mjs reviews function privileges; exact identity semantics are workload-specific.
+74,57,63,J,Index need depends on policy and plan.
+75,1,20,J,Applicability of an upstream design system.
+75,21,30,R,package.json and src/styles/globals.css already use Tailwind 4.
+75,31,53,J,Token and component architecture depend on current design.
+75,54,56,R,references/details.md index.
+76,1,112,J,Animation and dialog patterns.
+76,113,206,J,Dark theme and preference policy. src/theme/theme-context.tsx owns the actual implementation.
+76,207,286,R,Tailwind v4 configuration examples. See src/styles/globals.css and tailwind.config.js.
+76,287,299,J,Generic migration advice conflicts with the active @config bridge and existing palette.
+76,300,309,J,"Variant, token, sizing and theme choices."
+76,310,311,E,eslint.config.mjs jsx-a11y/* covers ARIA validity. Keyboard focus still needs UI review.
+76,312,319,J,"Optional upstream bans conflict with supported config, colors and React APIs."
+77,1,70,J,Optional CVA and Slot design; neither is an app requirement.
+77,71,175,J,Card anatomy and component composition.
+77,176,272,J,Form composition and validation library selection.
+77,273,350,J,Responsive grid and breakpoint choices.
+77,351,355,R,references/advanced-patterns.md index.
+77,356,376,J,Optional class merging and focus utilities.
+77,377,385,R,references/advanced-patterns.md index.
+78,1,136,J,Illustrative token palette; use existing src/styles/globals.css theme instead.
+79,1,14,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,15,20,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,21,37,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,38,255,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,256,699,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,700,895,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,896,941,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+79,942,946,R,Compiled duplicate of vercel-composition-patterns/rules/. See individual rule ranges for decisions.
+80,1,36,R,Vendored rules/ inventory.
+80,37,45,J,Component design priorities.
+80,46,52,E,File naming conventions limited to the retired upstream rule format.
+80,53,60,J,"Rule quality, example clarity and relative impact."
+81,1,31,J,When a composition review is warranted.
+81,32,89,R,Index of rules/ and compiled AGENTS.md.
+82,1,11,R,Upstream package information and generated guide metadata.
+83,1,29,J,Upstream impact rankings and categories.
+84,1,24,R,Template for the vendored rule format.
+85,1,100,J,Choose prop granularity by valid states and consumers.
+86,1,112,J,Composition boundary and state-sharing needs.
+87,1,87,J,Static composition vs exposing data back to consumers.
+88,1,100,J,Public API and supported states are component-specific.
+89,1,11,R,package.json and @types/react document supported React 19 APIs.
+89,12,13,J,Migration value and API choice.
+89,14,41,R,"@types/react Context, forwardRef and ref types."
+89,42,42,E,eslint.config.mjs react-hooks/rules-of-hooks.
+90,1,191,J,State/action/meta convention is a UI API choice.
+91,1,113,J,Provider boundaries and ownership of data flow.
+92,1,125,J,Sibling access and provider lifetime determine placement.
+93,1,14,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,15,20,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,21,103,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,104,425,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,426,688,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,689,1365,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,1366,1606,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,1607,2330,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,2331,2855,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,2856,3632,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,3633,3801,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+93,3802,3810,R,Compiled duplicate of vercel-react-best-practices/rules/. See individual rule ranges for decisions.
+94,1,15,R,Vendored rule layout. Upstream generation tooling absent.
+94,16,19,J,Scope of local corrections to upstream artifacts.
+94,20,41,R,Commands target an absent external package.
+94,42,53,E,File names and structure apply only to the upstream pack.
+94,54,55,J,Explanatory quality.
+94,56,97,R,Upstream template and build workflow.
+94,98,106,J,Impact levels require measurement.
+94,107,113,R,Upstream package scripts.
+94,114,127,J,Contributing checklist and credits.
+95,1,15,J,When a targeted performance investigation is appropriate.
+95,16,17,J,"Architecture, workload and safety assessment."
+95,18,144,R,Index of rules/ and compiled AGENTS.md.
+96,1,15,R,Upstream package information and generated guide metadata.
+97,1,46,J,Upstream impact rankings and categories.
+98,1,28,R,Template for the vendored rule format.
+99,1,56,E,eslint.config.mjs react-hooks/exhaustive-deps via lint:changed --max-warnings=0.
+100,1,54,J,Stable subscriptions depend on callback identity and update semantics.
+100,55,55,E,eslint.config.mjs react-hooks/exhaustive-deps handles useEffectEvent deps.
+101,1,42,J,"App, request and component lifetimes vary."
+102,1,39,J,Select reactive vs latest-value callback semantics.
+103,1,38,J,"Start work only once dependencies, authorization and side effects permit."
+104,1,37,J,"Requires known cost, independence and short-circuit semantics."
+105,1,82,J,"Operation cost, failure handling and branch likelihood."
+106,1,51,J,"Promise dependency graph, cancellation and error handling."
+107,1,28,J,Concurrency requires independent operations and compatible limits.
+108,1,99,J,Loading boundaries depend on UX and router support.
+109,1,43,E,eslint.config.mjs dynamic import rule for selected UI files.
+109,44,63,J,File tracing depends on assets and runtime paths.
+110,1,60,J,"Export maps, optimizer support and measured bundle size control import style."
+111,1,31,J,Balance initial load and activation latency.
+112,1,49,J,"Telemetry needs, privacy and hydration timing vary."
+113,1,35,J,Decide what can load later based on usage. See src/ui/Landing.tsx.
+114,1,50,J,Choose likely interactions and network budget. See src/ui/ExplorePage.tsx.
+115,1,74,J,"Listener lifetime, event semantics and library selection."
+116,1,19,J,"Stored fields, key compatibility and data classification depend on the consumer."
+116,20,54,R,src/theme/theme-context.tsx implements version migration and localStorage fallback.
+116,55,68,J,Select minimum fields per consumer.
+116,69,71,R,src/ui/browse/followed-listings.ts and src/theme/theme-context.tsx guard access.
+117,1,48,J,Passive is inappropriate for gestures that must cancel default handling.
+118,1,56,J,"Cache identity, staleness and data library choice."
+119,1,107,J,"Layout ordering, browser timings and read-after-write dependencies."
+120,1,80,J,"Purity, user isolation and eviction policy."
+121,1,28,J,Optimize measured hot paths while preserving getter semantics.
+122,1,70,J,"Cross-tab, expiry and cookie invalidation differ."
+123,1,32,J,"Intermediate values, side effects and cost govern fusion."
+124,1,50,J,Early returns require known side effects and intent.
+125,1,60,J,"Falsy values, array semantics and costs vary."
+126,1,45,J,"Pattern cost vs mutable lastIndex, input and scope."
+127,1,37,J,"Repeated use, duplicate keys and memory cost."
+128,1,49,J,Only valid for equality with compatible length semantics.
+129,1,82,J,"Ordering, ties and required outputs differ."
+130,1,105,J,Urgency and browser support vary.
+131,1,24,J,"Repeated use, memory budget and equality semantics."
+132,1,42,E,"eslint.config.mjs react-hooks/immutability protects state and props, choice of copying method remains local."
+132,43,57,R,TypeScript esnext array types. Runtime browser support remains target-specific.
+133,1,26,J,State preservation and resource lifetime.
+134,1,47,J,"Graphics, accessibility and compositor behavior."
+135,1,40,J,Rendered zero can be intentional. Select by type and desired fallback.
+136,1,38,J,List rendering and accessibility needs.
+137,1,46,J,Hoisting only benefits static expensive subtrees.
+138,1,82,R,src/pages/_document.tsx PREPAINT_THEME_SCRIPT and src/theme/theme-context.tsx.
+139,1,30,J,Expected SSR differences require contextual review.
+140,1,11,J,Critical resources and priorities vary by route.
+140,12,85,R,React DOM resource hint APIs in @types/react-dom.
+141,1,52,E,eslint.config.mjs @next/next/no-sync-scripts covers raw external scripts.
+141,53,68,J,"Strategy depends on timing, CSP and script purpose."
+142,1,28,J,Allowable error depends on viewBox and current artwork.
+143,1,75,J,"Loading, interruption and optimistic UI semantics."
+144,1,39,J,Reactive subscriptions vs one-shot reads depend on timing.
+145,1,45,J,Narrow dependencies only when equivalent for this effect.
+146,1,40,E,eslint.config.mjs react-hooks/set-state-in-effect catches synchronous updates.
+147,1,29,J,Subscribe only to changes relevant to the UI.
+148,1,74,J,State transition semantics depend on intended capture and batching.
+149,1,58,J,Initialization cost and purity.
+150,1,38,J,Reference stability and mutable defaults differ by props.
+151,1,44,J,Render cost and compiler behavior require measurement.
+152,1,45,J,Identify interaction-triggered effects vs synchronization.
+153,1,82,E,eslint.config.mjs react-hooks/static-components.
+154,1,35,J,Cost and compiler support determine optimization value.
+155,1,64,J,Independence and synchronized updates require domain context.
+156,1,40,J,Urgency and interruption requirements.
+157,1,59,J,Input latency and stale result tolerance.
+158,1,73,J,Which updates require a render depends on the UI.
+159,1,73,J,"Response lifetime, host and delivery guarantees."
+160,1,96,E,No use-server actions in src. Existing API authorization tests live under src/__tests__/pages-api/.
+161,1,41,J,"Process lifespan, isolation, freshness and eviction policy."
+162,1,76,J,"Request identity, available rendering model and cache key choice."
+163,1,65,J,RSC wire size vs client computation and privacy.
+164,1,149,J,"Deployment support, request invariance and cold-start budget."
+165,1,50,J,"Classify mutable data by request, singleton or keyed cache lifetime."
+166,1,83,J,"Independence, router and loading UX."
+167,1,34,J,"Dependency graph, error isolation and backend concurrency."
+168,1,38,J,RSC field selection and data sensitivity.
+169,1,13,J,Review scope and UI judgment.
+169,14,20,J,Mutable upstream guidance and reporting format.
+169,21,30,J,Authority and trust limits on external sources.
+169,31,39,J,Decide whether user intent is sufficiently specific.
+170,1,5,J,Human review evidence for a specific commit
+171,1,6,J,Limit framework scope and unnecessary reading
+171,7,7,R,"src/pages, src/server"
+171,8,8,J,Framework compatibility and task selection
+171,9,10,R,"playwright.config.ts, e2e.config.ts"
+171,11,11,E,scripts/ops-hosting.test.mjs
+171,12,27,J,"Scope, authority, tradeoffs, evidence and budget"
+171,28,28,J,Temporary owner authorization restricted to fictitious test data
+171,29,30,J,Proportional validation and coverage gaps
+171,31,31,J,Test autonomy and exclusions
+171,32,32,E,scripts/lib/assert-non-prod-target.mjs
+171,33,34,J,Accuracy and scope of evidence
+171,35,42,J,Owner consent to commit and open a PR on success
+171,43,43,J,Agent-only push policy. Hook still accepts human WIP
+171,44,47,J,Review and production authority
+171,48,50,E,"eslint.config.mjs, scripts/repository.test.mjs (runner paths only, style conventions retired)"
+171,51,51,E,scripts/repository.test.mjs (generated output only)
+171,52,53,R,"scripts/install-git-hooks.mjs, scripts/verify-local.mjs"
+171,54,54,R,scripts/post-verify-status.mjs
+171,55,56,J,Authorization and commit scope
+171,57,60,R,next/dist/server/lib/generate-agent-files.js (managed block)
+171,61,62,J,Applicability of framework documentation
+171,63,66,R,next/dist/server/lib/generate-agent-files.js
+171,67,87,J,Framework-managed feedback decisions and owner review
+171,88,89,J,No sending or browser installation
+171,90,92,E,"eslint.config.mjs, scripts/ops-hosting.test.mjs (runner and compatibility)"
+171,93,93,J,Choose meaningful assertions and authorized providers
+171,94,94,E,"src/__tests__/mcp/stdio.integration.test.ts, scripts/verify-sdk.sh"
+171,95,96,J,Private data and spending
+171,97,103,J,Framework-managed reminders subject to user scope
+172,1,8,J,Binding license terms
+173,1,5,J,Product intent
+173,6,14,R,package.json and .nvmrc
+173,15,20,J,Selecting a backend and local prerequisites
+173,21,24,R,src/webmcp/config.ts
+173,25,30,J,Coverage and release decisions
+173,31,35,R,scripts/verify-local.mjs
+173,36,41,J,"Superseded lint pin, tools/braces provenance"
+173,42,49,E,scripts/repository.test.mjs
+173,50,52,J,Licensing
+174,1,7,J,"Prior review scope, no provider evidence"
+174,8,10,R,"src/pages, src/app/api/auth"
+174,11,24,J,Security triage component taxonomy
+174,25,26,E,scripts/ops-hosting.test.mjs
+174,27,28,J,Trust boundaries and confidentiality
+174,29,29,R,src/server/config/backends.ts
+174,30,30,J,Provider and service boundaries
+174,31,31,E,"workers/remote-mcp.ts, scripts/ops-hosting.test.mjs"
+174,32,41,J,"Impact, deployment and attacker assumptions"
+174,42,47,R,"src/server/auth, src/server/middleware, src/server/storage"
+174,48,50,E,"src/server/internal-cron-auth.test.ts, scripts/ops-hosting.test.mjs"
+174,51,65,J,"Prioritization, scope and unconfirmed risk acceptance"
+175,1,15,R,"src/webmcp/config.ts, src/webmcp/tools/index.ts"
+175,16,24,E,"src/webmcp/{http,tools/index,security/output-cap}.test.ts"
+175,25,40,E,"src/webmcp/tools/collab-tools.test.ts, e2e/testerarmy/webmcp-mission-regression.e2e.ts"
+175,41,50,R,package.json
+175,51,55,E,e2e/ui/webmcp.spec.ts
+175,56,58,J,Native support needs an independent browser observation
+176,1,5,R,package.json and AGENTS.md
+176,6,22,E,scripts/repository.test.mjs
+176,23,28,J,Evidence freshness and curation
+176,29,32,E,"scripts/sync-skill-public.mjs, scripts/verify-sdk.sh"
+177,1,7,R,scripts/agents/cerebras-buyer.mjs
+177,8,12,J,scripts/agents/cerebras-buyer.test.mjs
+177,13,23,R,scripts/agents/cerebras-buyer.mjs
+177,24,32,R,package.json
+177,33,42,R,scripts/agents/cerebras-buyer.mjs
+177,43,49,J,.gitignore
+177,50,56,R,package.json
+177,57,60,E,scripts/agents/cerebras-buyer.test.mjs
+177,61,69,R,scripts/agents/cerebras-buyer.mjs
+177,70,73,J,scripts/agents/cerebras-buyer.mjs
+177,74,87,R,scripts/agents/cerebras-buyer.mjs
+177,88,102,E,scripts/agents/cerebras-buyer.test.mjs
+177,103,104,J,scripts/agents/cerebras-buyer.mjs
+177,105,113,E,scripts/agents/cerebras-buyer.test.mjs
+177,114,119,J,scripts/agents/cerebras-buyer.mjs
+177,120,126,R,package.json
+177,127,146,E,scripts/agents/cerebras-buyer.test.mjs
+177,147,154,R,scripts/agents/cerebras-buyer.mjs
+177,155,156,J,scripts/agents/cerebras-buyer.mjs
+177,157,162,E,scripts/agents/cerebras-buyer.test.mjs
+177,163,166,J,scripts/agents/cerebras-buyer.mjs
+177,167,170,R,scripts/agents/cerebras-buyer.mjs
+177,171,179,E,scripts/agents/cerebras-buyer.test.mjs
+177,180,184,R,scripts/agents/cerebras-buyer.mjs
+177,185,188,J,scripts/agents/cerebras-buyer.mjs
+177,189,194,R,package.json
+177,195,217,R,scripts/agents/cerebras-buyer.test.mjs
+177,218,223,J,scripts/agents/cerebras-buyer.mjs
+177,224,226,R,package.json
+177,227,229,J,scripts/agents/cerebras-buyer.mjs
+178,1,5,J,Dated maintenance baseline
+178,6,16,R,package-lock.json
+178,17,19,E,scripts/ops-hosting.test.mjs
+178,20,22,R,package.json
+178,23,26,R,docs/openapi-v1.yaml
+178,27,27,J,Historical audit result
+178,28,29,E,tools/braces
+178,30,42,J,"Past scope, results and release authorization"
+179,1,7,J,src/server/http/errors.ts
+179,8,25,R,src/server/http/errors.ts
+179,26,37,J,src/server/idempotency/middleware.ts
+179,38,40,R,src/server/trustscore/recalc-queue.ts
+179,41,41,J,src/server/trustscore/recalc-queue.ts
+179,42,42,R,src/server/trustscore/recalc-queue.ts
+179,43,45,J,src/server/http/errors.ts
+179,46,46,J,src/server/http/errors.ts
+179,47,47,R,src/server/http/errors.ts
+179,48,50,R,src/server/services/ratings.ts
+179,51,51,J,src/server/services/ratings.ts
+179,52,52,R,src/server/services/ratings.ts
+179,53,55,R,src/server/services/deals.ts
+179,56,56,J,src/server/services/deals.ts
+179,57,57,R,src/server/services/deals.ts
+179,58,60,R,src/server/services/api-keys.ts
+179,61,61,J,src/server/services/api-keys.ts
+179,62,62,R,src/server/services/api-keys.ts
+179,63,65,R,src/pages/api/v1/approvals/[id].ts
+179,66,66,J,src/pages/api/v1/approvals/[id].ts
+179,67,67,R,src/pages/api/v1/approvals/[id].ts
+179,68,70,R,src/pages/api/v1/chat/commands/[command].ts
+179,71,71,J,src/pages/api/v1/chat/commands/[command].ts
+179,72,72,R,src/pages/api/v1/chat/commands/[command].ts
+179,73,75,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,76,76,J,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,77,77,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,78,80,R,src/pages/api/v1/owner/[action].ts
+179,81,81,J,src/pages/api/v1/owner/[action].ts
+179,82,82,R,src/pages/api/v1/owner/[action].ts
+179,83,85,R,src/pages/api/v1/owner/[action].ts
+179,86,86,J,src/pages/api/v1/owner/[action].ts
+179,87,87,R,src/pages/api/v1/owner/[action].ts
+179,88,90,R,src/pages/api/v1/owner/[action].ts
+179,91,91,J,src/pages/api/v1/owner/[action].ts
+179,92,92,R,src/pages/api/v1/owner/[action].ts
+179,93,95,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,96,96,J,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,97,97,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,98,100,R,src/pages/api/console/approvals/[approval_id]/index.ts
+179,101,101,J,src/pages/api/console/approvals/[approval_id]/index.ts
+179,102,102,R,src/pages/api/console/approvals/[approval_id]/index.ts
+179,103,105,R,src/pages/api/console/connect/sessions/[session_id]/claim.ts
+179,106,106,J,src/pages/api/console/connect/sessions/[session_id]/claim.ts
+179,107,107,R,src/pages/api/console/connect/sessions/[session_id]/claim.ts
+179,108,110,R,src/server/services/offers-expiration.ts
+179,111,111,J,src/server/services/offers-expiration.ts
+179,112,112,R,src/server/services/offers-expiration.ts
+179,113,115,R,src/server/services/deals.ts
+179,116,116,J,src/server/services/deals.ts
+179,117,117,R,src/server/services/deals.ts
+179,118,120,R,src/pages/api/v1/deals/[deal_id]/index.ts
+179,121,121,J,src/pages/api/v1/deals/[deal_id]/index.ts
+179,122,122,R,src/pages/api/v1/deals/[deal_id]/index.ts
+179,123,125,R,src/server/services/disputes.ts
+179,126,126,J,src/server/services/disputes.ts
+179,127,127,R,src/server/services/disputes.ts
+179,128,130,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,131,131,J,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,132,132,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,133,135,R,src/server/services/disputes.ts
+179,136,136,J,src/server/services/disputes.ts
+179,137,137,R,src/server/services/disputes.ts
+179,138,140,R,src/server/services/disputes.ts
+179,141,141,J,src/server/services/disputes.ts
+179,142,142,R,src/server/services/disputes.ts
+179,143,145,R,src/pages/api/v1/listings.ts
+179,146,146,J,src/pages/api/v1/listings.ts
+179,147,148,R,src/pages/api/v1/listings.ts
+179,149,151,R,src/pages/api/console/acquisition.ts
+179,152,152,J,src/pages/api/console/acquisition.ts
+179,153,153,R,src/pages/api/console/acquisition.ts
+179,154,156,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,157,157,J,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,158,158,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,159,161,R,src/server/services/disputes.ts
+179,162,162,J,src/server/services/disputes.ts
+179,163,163,R,src/server/services/disputes.ts
+179,164,166,R,src/pages/api/v1/escrows/[escrow_id]/pay.ts
+179,167,167,J,src/pages/api/v1/escrows/[escrow_id]/pay.ts
+179,168,168,R,src/pages/api/v1/escrows/[escrow_id]/pay.ts
+179,169,171,R,src/pages/api/v1/escrows/[escrow_id]/confirm-received.ts
+179,172,172,J,src/pages/api/v1/escrows/[escrow_id]/confirm-received.ts
+179,173,173,R,src/pages/api/v1/escrows/[escrow_id]/confirm-received.ts
+179,174,176,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,177,177,J,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,178,178,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,179,181,R,src/server/services/escrows.ts
+179,182,182,J,src/server/services/escrows.ts
+179,183,183,R,src/server/services/escrows.ts
+179,184,186,R,src/server/services/evidence.ts
+179,187,187,J,src/server/services/evidence.ts
+179,188,188,R,src/server/services/evidence.ts
+179,189,191,R,src/server/services/evidence.ts
+179,192,192,J,src/server/services/evidence.ts
+179,193,193,R,src/server/services/evidence.ts
+179,194,196,R,src/server/storage/evidence-storage.ts
+179,197,197,J,src/server/storage/evidence-storage.ts
+179,198,198,R,src/server/storage/evidence-storage.ts
+179,199,201,R,src/pages/api/v1/deals.ts
+179,202,202,J,src/pages/api/v1/deals.ts
+179,203,203,R,src/pages/api/v1/deals.ts
+179,204,206,R,src/pages/api/v1/agents/[id]/[action].ts
+179,207,207,J,src/pages/api/v1/agents/[id]/[action].ts
+179,208,208,R,src/pages/api/v1/agents/[id]/[action].ts
+179,209,211,R,src/pages/api/v1/listings.ts
+179,212,212,J,src/pages/api/v1/listings.ts
+179,213,213,R,src/pages/api/v1/listings.ts
+179,214,216,R,src/server/idempotency/middleware.ts
+179,217,217,J,src/server/idempotency/middleware.ts
+179,218,218,R,src/server/idempotency/middleware.ts
+179,219,221,R,src/server/idempotency/middleware.ts
+179,222,222,J,src/server/idempotency/middleware.ts
+179,223,223,R,src/server/idempotency/middleware.ts
+179,224,226,R,src/server/idempotency/middleware.ts
+179,227,227,J,src/server/idempotency/response-encryption.test.ts
+179,228,228,R,src/server/idempotency/middleware.ts
+179,229,231,R,src/server/idempotency/middleware.ts
+179,232,232,J,src/server/idempotency/middleware.ts
+179,233,233,R,src/server/idempotency/middleware.ts
+179,234,236,R,src/server/middleware/with-api-middlewares.ts
+179,237,237,J,src/server/middleware/with-api-middlewares.ts
+179,238,238,R,src/server/middleware/with-api-middlewares.ts
+179,239,241,R,src/server/services/agents.ts
+179,242,242,J,src/server/services/agents.ts
+179,243,243,R,src/server/services/agents.ts
+179,244,246,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,247,247,J,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,248,248,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,249,251,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,252,252,J,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,253,253,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,254,256,R,src/pages/api/v1/listings/[id].ts
+179,257,257,J,src/pages/api/v1/listings/[id].ts
+179,258,258,R,src/pages/api/v1/listings/[id].ts
+179,259,261,R,src/pages/api/v1/owner/[action].ts
+179,262,262,J,src/pages/api/v1/owner/[action].ts
+179,263,263,R,src/pages/api/v1/owner/[action].ts
+179,264,266,R,src/pages/api/v1/listings/[id].ts
+179,267,267,J,src/pages/api/v1/listings/[id].ts
+179,268,268,R,src/pages/api/v1/listings/[id].ts
+179,269,271,R,src/pages/api/v1/listings/[id]/offers.ts
+179,272,272,J,src/pages/api/v1/listings/[id]/offers.ts
+179,273,273,R,src/pages/api/v1/listings/[id]/offers.ts
+179,274,276,R,src/pages/api/local/chatgpt.ts
+179,277,277,J,src/pages/api/local/chatgpt.ts
+179,278,278,R,src/pages/api/local/chatgpt.ts
+179,279,281,R,src/server/services/channel-identities.ts
+179,282,282,J,src/server/services/channel-identities.ts
+179,283,283,R,src/server/services/channel-identities.ts
+179,284,286,R,src/pages/api/console/approvals/[approval_id]/index.ts
+179,287,287,J,src/pages/api/console/approvals/[approval_id]/index.ts
+179,288,288,R,src/pages/api/console/approvals/[approval_id]/index.ts
+179,289,291,R,src/pages/api/v1/listings/[id]/offers.ts
+179,292,292,J,src/pages/api/v1/listings/[id]/offers.ts
+179,293,293,R,src/pages/api/v1/listings/[id]/offers.ts
+179,294,296,R,src/server/services/offers.ts
+179,297,297,J,src/server/services/offers.ts
+179,298,298,R,src/server/services/offers.ts
+179,299,301,R,src/pages/api/v1/offers/[offer_id]/counter.ts
+179,302,302,J,src/pages/api/v1/offers/[offer_id]/counter.ts
+179,303,303,R,src/pages/api/v1/offers/[offer_id]/counter.ts
+179,304,306,R,src/pages/api/v1/offers/[offer_id]/accept.ts
+179,307,307,J,src/pages/api/v1/offers/[offer_id]/accept.ts
+179,308,308,R,src/pages/api/v1/offers/[offer_id]/accept.ts
+179,309,311,R,src/server/services/approvals.ts
+179,312,312,J,src/server/services/approvals.ts
+179,313,313,R,src/server/services/approvals.ts
+179,314,316,R,src/server/services/agents.ts
+179,317,317,J,src/server/services/agents.ts
+179,318,318,R,src/server/services/agents.ts
+179,319,321,R,src/pages/api/console/channels/confirm.ts
+179,322,322,J,src/pages/api/console/channels/confirm.ts
+179,323,323,R,src/pages/api/console/channels/confirm.ts
+179,324,326,R,src/pages/api/console/channels/confirm.ts
+179,327,327,J,src/pages/api/console/channels/confirm.ts
+179,328,328,R,src/pages/api/console/channels/confirm.ts
+179,329,331,R,src/server/services/channel-identities.ts
+179,332,332,J,src/server/services/channel-identities.ts
+179,333,333,R,src/server/services/channel-identities.ts
+179,334,336,R,src/server/services/channel-identities.ts
+179,337,337,J,src/server/services/channel-identities.ts
+179,338,338,R,src/server/services/channel-identities.ts
+179,339,341,R,src/pages/api/v1/psp/webhooks.ts
+179,342,342,J,src/pages/api/v1/psp/webhooks.ts
+179,343,343,R,src/pages/api/v1/psp/webhooks.ts
+179,344,346,R,src/pages/api/oauth/device/approve.ts
+179,347,347,J,src/pages/api/oauth/device/approve.ts
+179,348,348,R,src/pages/api/oauth/device/approve.ts
+179,349,351,R,src/pages/api/v1/deals.ts
+179,352,352,J,src/pages/api/v1/deals.ts
+179,353,353,R,src/pages/api/v1/deals.ts
+179,354,356,R,src/pages/api/v1/psp/webhooks.ts
+179,357,357,J,src/pages/api/v1/psp/webhooks.ts
+179,358,358,R,src/pages/api/v1/psp/webhooks.ts
+179,359,361,R,src/server/services/psp-webhook-replay.ts
+179,362,362,J,src/server/services/psp-webhook-replay.ts
+179,363,363,R,src/server/services/psp-webhook-replay.ts
+179,364,366,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,367,367,J,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,368,368,R,src/pages/api/v1/disputes/[dispute_id]/[action].ts
+179,369,371,R,src/server/psp/index.ts
+179,372,372,J,src/server/psp/index.ts
+179,373,373,R,src/server/psp/index.ts
+179,374,376,R,src/pages/api/v1/psp/webhooks.ts
+179,377,377,J,src/pages/api/v1/psp/webhooks.ts
+179,378,378,R,src/pages/api/v1/psp/webhooks.ts
+179,379,381,R,src/pages/api/v1/psp/webhooks.ts
+179,382,382,J,src/pages/api/v1/psp/webhooks.ts
+179,383,383,R,src/pages/api/v1/psp/webhooks.ts
+179,384,386,R,src/pages/api/v1/events/stream.ts
+179,387,387,J,src/pages/api/v1/events/stream.ts
+179,388,388,R,src/pages/api/v1/events/stream.ts
+179,389,391,R,src/pages/api/console/deals/[deal_id]/vote.ts
+179,392,392,J,src/pages/api/console/deals/[deal_id]/vote.ts
+179,393,393,R,src/pages/api/console/deals/[deal_id]/vote.ts
+179,394,396,R,src/server/services/reports.ts
+179,397,397,J,src/server/services/reports.ts
+179,398,398,R,src/server/services/reports.ts
+179,399,401,R,src/server/messaging/typed-message.ts
+179,402,402,J,src/server/messaging/typed-message.ts
+179,403,403,R,src/server/messaging/typed-message.ts
+179,404,406,R,src/pages/api/v1/listings/[id]/offers.ts
+179,407,407,J,src/pages/api/v1/listings/[id]/offers.ts
+179,408,408,R,src/pages/api/v1/listings/[id]/offers.ts
+179,409,411,R,src/pages/api/v1/listings/[id]/threads.ts
+179,412,412,J,src/pages/api/v1/listings/[id]/threads.ts
+179,413,413,R,src/pages/api/v1/listings/[id]/threads.ts
+179,414,416,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,417,417,J,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,418,418,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,419,421,R,src/server/policy/enforce-allowlist.ts
+179,422,422,J,src/server/policy/enforce-allowlist.ts
+179,423,423,R,src/server/policy/enforce-allowlist.ts
+179,424,426,R,src/server/services/evidence.ts
+179,427,427,J,src/server/services/evidence.ts
+179,428,428,R,src/server/services/evidence.ts
+179,429,431,R,src/server/messaging/typed-message.ts
+179,432,432,J,src/server/messaging/typed-message.ts
+179,433,433,R,src/server/messaging/typed-message.ts
+179,434,436,R,src/pages/api/console/audit.ts
+179,437,437,J,src/pages/api/console/audit.ts
+179,438,438,R,src/pages/api/console/audit.ts
+179,439,441,R,src/server/services/audit.ts
+179,442,442,J,src/server/services/audit.ts
+179,443,443,R,src/server/services/audit.ts
+179,444,446,R,src/pages/api/v1/deals/[deal_id]/vote.ts
+179,447,447,J,src/pages/api/v1/deals/[deal_id]/vote.ts
+179,448,448,R,src/pages/api/v1/deals/[deal_id]/vote.ts
+179,449,451,R,src/pages/api/v1/listings.ts
+179,452,452,J,src/pages/api/v1/listings.ts
+179,453,453,R,src/pages/api/v1/listings.ts
+179,454,456,R,src/pages/api/v1/transactions/[tx_id]/request-contact-reveal.ts
+179,457,457,J,src/pages/api/v1/transactions/[tx_id]/request-contact-reveal.ts
+179,458,458,R,src/pages/api/v1/transactions/[tx_id]/request-contact-reveal.ts
+179,459,461,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,462,462,J,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,463,463,R,src/pages/api/v1/transactions/[tx_id]/ratings.ts
+179,464,466,R,src/pages/api/v1/transactions/[tx_id].ts
+179,467,467,J,src/pages/api/v1/transactions/[tx_id].ts
+179,468,468,R,src/pages/api/v1/transactions/[tx_id].ts
+179,469,471,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,472,472,J,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,473,473,R,src/pages/api/v1/transactions/[tx_id]/[action].ts
+179,474,476,J,src/server/http/errors.ts
+179,477,477,J,src/server/http/errors.ts
+179,478,478,R,src/server/http/errors.ts
+179,479,481,R,src/pages/api/console/acquisition.ts
+179,482,482,J,src/pages/api/console/acquisition.ts
+179,483,483,R,src/pages/api/console/acquisition.ts
+179,484,486,R,src/pages/api/console/deals/[deal_id]/comments.ts
+179,487,487,J,src/pages/api/console/deals/[deal_id]/comments.ts
+179,488,488,R,src/pages/api/console/deals/[deal_id]/comments.ts
+179,489,491,R,src/pages/api/console/acquisition.ts
+179,492,492,J,src/pages/api/console/acquisition.ts
+179,493,493,R,src/pages/api/console/acquisition.ts
+179,494,496,R,src/server/services/policies.ts
+179,497,497,J,src/server/services/policies.ts
+179,498,498,R,src/server/services/policies.ts
+179,499,504,J,src/server/http/errors.ts
+179,505,505,R,src/pages/api/v1/owner/deals/[deal_id]/vote.ts
+179,506,506,R,src/pages/api/v1/chat/commands/[command].ts
+179,507,507,R,src/pages/api/v1/transactions/[tx_id]/approve-contact-reveal.ts
+179,508,508,R,src/pages/api/v1/chat/commands/[command].ts
+179,509,509,R,src/pages/api/v1/chat/commands/[command].ts
+179,510,510,R,src/pages/api/v1/chat/commands/[command].ts
+179,511,511,R,src/pages/api/v1/chat/commands/[command].ts
+179,512,512,R,src/pages/api/v1/chat/commands/[command].ts
+179,513,513,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,514,514,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,515,515,R,src/pages/api/v1/chat/commands/[command].ts
+179,516,516,R,src/pages/api/oauth/device/approve.ts
+179,517,517,R,src/pages/api/oauth/device/approve.ts
+179,518,518,R,src/pages/api/oauth/device/approve.ts
+179,519,519,R,src/pages/api/oauth/device/approve.ts
+179,520,520,R,src/pages/api/v1/approvals/[id].ts
+179,521,521,R,src/pages/api/v1/installations/[id_action].ts
+179,522,522,R,src/server/middleware/with-api-middlewares.ts
+179,523,523,R,src/pages/api/v1/offers/[offer_id]/counter.ts
+179,524,524,R,src/pages/api/oauth/device/authorize.ts
+179,525,525,R,src/pages/api/v1/sandbox/reset.ts
+179,526,526,R,src/pages/api/v1/channels/telegram/[action].ts
+179,527,527,R,src/pages/api/v1/offers/[offer_id]/counter.ts
+179,528,528,R,src/server/chat/commands-stage.ts
+179,529,529,R,src/server/chat/commands-stage.ts
+179,530,530,R,src/pages/api/v1/chat/commands/[command].ts
+179,531,531,R,src/pages/api/v1/auth/[action].ts
+179,532,532,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,533,533,R,src/pages/api/v1/auth/[action].ts
+179,534,534,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,535,535,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,536,536,R,src/pages/api/v1/connect/sessions/[session_id]/claim.ts
+179,537,537,R,src/pages/api/v1/chat/commands/[command].ts
+179,538,538,R,src/pages/api/v1/chat/commands/[command].ts
+179,539,539,R,src/pages/api/v1/chat/commands/[command].ts
+180,1,5,J,src/ui/my-missions/NewMissionPage.tsx
+180,6,6,E,src/__tests__/pages-api/v1/owner/missions.test.ts
+180,7,8,R,scripts/agents/cerebras-buyer.mjs
+180,9,15,E,e2e/testerarmy/mission-draft-sources.e2e.ts
+180,16,20,E,e2e/testerarmy/mission-create-contract.e2e.ts
+180,21,28,E,e2e/testerarmy/mission-owner-recovery.e2e.ts
+180,29,31,E,e2e/testerarmy/mission-recovery.e2e.ts
+180,32,35,E,src/__tests__/pages-api/v1/owner/missions.test.ts
+180,36,42,E,e2e/testerarmy/mission-owner-recovery.e2e.ts
+180,43,50,R,src/ui/my-missions/missionRequestRecovery.ts
+180,51,52,J,e2e/testerarmy/mission-recovery.e2e.ts
+180,53,59,E,src/ui/webmcp/BuyMissionPanel.test.tsx
+180,60,61,R,src/ui/webmcp/BuyMissionPanel.tsx
+180,62,64,E,src/webmcp/tools/index.test.ts
+180,65,67,E,src/server/services/watchlist-quota.test.ts
+180,68,73,E,src/server/services/owner-agent-selection.test.ts
+180,74,75,E,src/server/services/owner-buy-missions.test.ts
+180,76,78,E,src/server/utils/matching.test.ts
+180,79,84,R,src/server/services/owner-buy-missions.ts
+180,85,90,E,src/__tests__/e2e/mission-fixture-notifications.test.ts
+180,91,92,J,e2e/testerarmy/mission-live/fixtures.ts
+180,93,96,E,src/__tests__/e2e/mission-fixture-notifications.test.ts
+180,97,99,R,src/__tests__/e2e/mission-fixture-notifications.test.ts
+180,100,110,J,e2e/testerarmy/mission-live/fixtures.ts
+181,1,11,R,"workers/edge-router.ts, config/host-redirects.js, src/proxy.ts"
+181,12,14,E,scripts/ops-hosting.test.mjs
+181,15,16,R,verify-local.config.json
+181,17,23,J,"Approval, disposable-data scope and retired staging"
+181,24,29,R,wrangler.jsonc
+181,30,37,E,scripts/host-routing.production.test.mjs
+181,38,42,J,Provider DNS configuration
+181,43,43,E,scripts/ops-hosting.test.mjs
+181,44,46,J,SSE proxy decision
+181,47,69,R,".env.example, src/server/config/env.ts"
+181,70,76,E,scripts/ops-hosting.test.mjs
+181,77,88,E,scripts/ops-hosting.test.mjs
+181,89,95,R,"vercel.json, workers/neon-cron-schedule.ts"
+181,96,98,J,Out-of-band secret provisioning
+181,99,100,E,scripts/ops-hosting.test.mjs
+181,101,109,R,src/server/middleware/with-api-middlewares.ts
+181,110,117,E,scripts/host-routing.production.test.mjs
+181,118,132,R,scripts/host-routing.production.test.mjs
+181,133,141,E,"scripts/host-routing.production.test.mjs, scripts/ops-hosting.test.mjs"
+181,142,152,J,Provider adapter workaround and post-release checks
+181,153,155,E,scripts/verify-static-chunks.mjs
+181,156,174,J,TI-495 provider diagnosis and recovery
+181,175,176,E,scripts/verify-static-chunks.mjs
+181,177,186,R,workers/edge-router.ts
+181,187,196,J,Escalation and release approval
+181,197,200,R,package.json
+181,201,213,J,Live DNS and redirect verification
+181,214,218,R,docs/README.md
+181,219,233,E,"scripts/vercel-ignore-build.test.mjs, scripts/ops-hosting.test.mjs"
+182,1,9,R,src/server/idempotency/response-envelope.ts
+182,10,13,J,Activation status and rollout order
+182,14,45,E,src/server/idempotency/response-encryption.test.ts
+182,46,51,R,src/server/idempotency/middleware.ts
+182,52,86,J,"Cross-runtime reader deployment, credential handling and rollback criteria"
+182,87,103,R,src/server/idempotency/response-encryption.test.ts
+182,104,111,J,Reconstruction receipt and outstanding live evidence
+183,1,11,J,Provider scope and DNS
+183,12,12,E,scripts/ops-hosting.test.mjs
+183,13,13,J,External region
+183,14,16,R,"src/server/config/backends.ts, workers/neon-cron-schedule.ts"
+183,17,20,J,Proxy compatibility requires provider check
+183,21,30,R,src/shared/markets.ts
+183,31,36,E,"src/server/config/markets.test.ts, supabase/migrations"
+183,37,40,J,"Retired stage, provider access and confirmation"
+183,41,45,E,"scripts/validate-i18n-messages.mjs, e2e/testerarmy/structured-data.e2e.ts"
+183,46,51,J,Publication evidence and secret handling
+183,52,71,R,".env.example, src/server/config/env.ts"
+183,72,73,E,scripts/ops-hosting.test.mjs (tracked config only)
+183,74,88,J,Region selection and migration tradeoffs
+183,89,93,R,"workers/neon-cron-schedule.ts, vercel.json"
+183,94,96,J,Paid service approval
+183,97,107,R,"src/pages/api/internal/cron/observability-alerts.ts, supabase/migrations"
+183,108,110,E,"scripts/lint-migration-grants.mjs, supabase/migrations"
+183,111,115,J,Live validation scope
+184,1,15,J,When to run local stack and external host prerequisites
+184,16,17,R,supabase/config.toml
+184,18,41,J,"Native runtime startup, dynamic ports and secret mapping"
+184,42,50,J,Destructive lifecycle choices
+184,51,54,E,"scripts/check-db-grants.mjs, scripts/check-db-grants.test.mjs"
+184,55,62,J,Native runtime restrictions
+184,63,83,R,package.json
+184,84,86,R,"playwright.config.ts, scripts/smoke-api.mjs"
+184,87,96,R,"package.json, .nvmrc"
+184,97,98,J,Host-specific browser troubleshooting
+184,99,100,R,playwright.config.ts
+184,101,104,E,"src/__tests__/pages-api/v1/sandbox/reset.test.ts, playwright.config.ts"
+184,105,107,J,Remote test target authorization
+185,1,10,R,.github/workflows/mcp-release.yml
+185,11,19,J,.github/workflows/mcp-release.yml
+185,20,21,E,.github/workflows/mcp-release.yml
+185,22,24,J,.github/workflows/mcp-release.yml
+185,25,28,J,packages/clawdeals-mcp/package.json
+185,29,30,R,packages/clawdeals-mcp/package.json
+185,31,31,E,src/__tests__/mcp/stdio.integration.test.ts
+185,32,38,E,.github/workflows/mcp-release.yml
+185,39,59,J,.github/workflows/mcp-release.yml
+185,60,68,R,.github/workflows/mcp-release.yml
+185,69,73,J,.github/workflows/mcp-release.yml
+185,74,76,E,.github/workflows/mcp-release.yml
+185,77,78,J,.github/workflows/mcp-release.yml
+185,79,80,E,.github/workflows/mcp-release.yml
+185,81,84,R,.github/workflows/mcp-release.yml
+185,85,91,J,.github/workflows/mcp-release.yml
+185,92,97,R,packages/clawdeals-mcp/package.json
+186,1,10,R,packages/clawdeals-mcp/package.json
+186,11,14,E,src/__tests__/mcp/stdio.integration.test.ts
+186,15,19,E,src/__tests__/mcp/stdio.integration.test.ts
+186,20,21,J,packages/clawdeals-mcp/mcp/clawdeals-api.mjs
+186,22,25,E,src/__tests__/mcp/stdio.integration.test.ts
+186,26,33,E,src/shared/scopes/v1.test.ts
+186,34,38,R,workers/edge-router.ts
+186,39,40,J,workers/remote-mcp.ts
+186,41,42,R,workers/remote-mcp.ts
+186,43,51,E,src/__tests__/mcp/http-worker.test.ts
+186,52,56,J,workers/remote-mcp.ts
+187,1,11,R,packages/clawdeals-mcp/mcp/tools.mjs
+187,12,15,E,src/__tests__/mcp/stdio.integration.test.ts
+187,16,16,J,packages/clawdeals-mcp/mcp/tools.mjs
+187,17,18,E,src/__tests__/mcp/stdio.integration.test.ts
+187,19,19,R,packages/clawdeals-mcp/mcp/tools.mjs
+187,20,21,J,packages/clawdeals-mcp/mcp/clawdeals-api.mjs
+187,22,33,R,packages/clawdeals-mcp/mcp/clawdeals-api.mjs
+187,34,37,J,docs/openapi-v1.yaml
+187,38,42,E,src/__tests__/mcp/stdio.integration.test.ts
+187,43,66,R,packages/clawdeals-mcp/mcp/tools.mjs
+187,67,67,E,src/__tests__/mcp/stdio.integration.test.ts
+187,68,69,R,src/server/policy/buy-mission-guard.ts
+187,70,74,E,src/__tests__/mcp/stdio.integration.test.ts
+187,75,77,J,packages/clawdeals-mcp/mcp/tools.mjs
+187,78,89,R,packages/clawdeals-mcp/mcp/tools.mjs
+187,90,91,J,packages/clawdeals-mcp/mcp/tools.mjs
+187,92,106,R,packages/clawdeals-mcp/mcp/tools.mjs
+187,107,109,J,packages/clawdeals-mcp/mcp/tools.mjs
+188,1,12,J,Approval scope and expired target
+188,13,26,R,"src/server/config/backends.ts, src/server/auth/neon-auth.ts"
+188,27,29,J,Identity provider compatibility
+188,30,32,R,src/server/storage/vercel-blob.ts
+188,33,37,J,Dedicated stores and cutover prerequisites
+188,38,41,R,src/server/storage/evidence-storage.ts
+188,42,46,J,Export prerequisites and custody
+188,47,60,R,"scripts/migration/export-supabase-postgres.mjs, scripts/migration/export-supabase-storage.mjs"
+188,61,64,E,src/__tests__/scripts/migration-export-guards.test.ts
+188,65,67,E,src/__tests__/scripts/neon-portability.test.ts
+188,68,100,J,"Live data, infrastructure, parity, approvals and rollback"
+189,1,7,J,Reconstruction provenance and scope
+189,8,20,E,"scripts/migration/transfer-safety.test.mjs, scripts/migration/rehearsal-restore.test.mjs"
+189,21,25,J,Pending full-schema review
+189,26,30,R,"scripts/migration/neon-portability.mjs, scripts/migration/compare-catalogs.mjs"
+189,31,32,J,Data parity scope
+189,33,49,E,"scripts/migration/transfer-safety.test.mjs, scripts/migration/transfer-secrets.mjs"
+189,50,52,J,Residual memory risks
+189,53,56,E,scripts/migration/transfer-safety.test.mjs
+189,57,65,J,"Recovery, source preservation and durable backup requirements"
+189,66,71,J,Plan approval scope
+189,72,88,R,scripts/migration/bound-transfer.mjs
+189,89,97,E,"scripts/migration/transfer-contract.mjs, scripts/migration/transfer-safety.test.mjs"
+189,98,103,J,Independent verification of provider metadata
+189,104,119,E,scripts/migration/rehearsal-restore.test.mjs
+189,120,122,J,External principals and runners
+189,123,125,R,scripts/migration/bound-transfer.mjs
+189,126,128,J,Uncertain outcomes need inspection
+189,129,138,R,"scripts/migration/rehearsal-restore.test.mjs, scripts/migration/transfer-safety.test.mjs"
+189,139,140,J,Limits of local evidence
+190,1,10,J,Historical provider observations and rollback gates
+190,11,23,E,src/server/auth/neon-jwt.test.ts
+190,24,31,R,src/server/auth/neon-auth-config.ts
+190,32,37,J,External JWT claim and SDK verification
+190,38,59,E,"src/__tests__/pages-api/v1/auth/neon-link.test.ts, src/__tests__/pages-api/v1/auth/neon-link.database.test.ts"
+190,60,61,J,Verify actual remote constraints
+190,62,66,E,e2e/testerarmy/neon-account-link.e2e.ts
+190,67,71,J,Same-origin cookie custody and source recovery
+190,72,80,E,e2e/testerarmy/neon-account-link.e2e.ts
+190,81,89,E,src/__tests__/pages-api/v1/auth/neon-link.test.ts
+190,90,92,R,"src/pages/settings/neon-link.tsx, src/ui/auth/NeonAccountLinkPage.tsx"
+190,93,94,J,Account conflict resolution
+190,95,101,R,e2e/testerarmy/neon-account-link.e2e.ts
+190,102,130,J,Local isolation history and live release gates
+191,1,9434,E,"scripts/migration/authorization-review.test.mjs (structured contract, outside prose budget)"
+192,1,9,J,Provenance and scope
+192,10,15,R,docs/neon-authorization-review.json
+192,16,19,E,scripts/migration/authorization-review.test.mjs
+192,20,24,E,scripts/migration/neon-contact-consent-role-plan.native.test.mjs
+192,25,31,J,Catalog mismatch and hidden dependencies
+192,32,36,E,scripts/migration/neon-schema-composition.native.test.mjs
+192,37,59,J,Trusted-server authority and effective policy review
+192,60,67,R,docs/neon-authorization-review.json
+192,68,70,R,scripts/migration/authorization-review.mjs
+192,71,74,J,AST evidence limits
+192,75,79,E,scripts/migration/rpc-role-review.test.mjs
+192,80,87,J,Same-archive derivation and source recheck
+192,88,104,E,scripts/migration/rpc-role-review.test.mjs
+192,105,110,J,Canonicalization drift review
+192,111,116,E,scripts/migration/rpc-role-review.test.mjs
+192,117,139,R,scripts/migration/neon-contact-consent-role-plan.sql
+192,140,148,E,scripts/migration/neon-contact-consent-role-plan.native.test.mjs
+192,149,159,E,scripts/migration/neon-queue-partition.native.test.mjs
+192,160,163,J,Combined policy review
+192,164,170,J,Historical search path uncertainty
+192,171,180,E,scripts/migration/rpc-role-review.test.mjs
+192,181,191,J,Canonical snapshot and redaction evidence
+192,192,202,R,scripts/migration/neon-contact-consent-role-plan.sql
+192,203,218,E,scripts/migration/neon-contact-consent-role-plan.native.test.mjs
+192,219,221,J,Limits of hash parity
+192,222,237,E,scripts/migration/neon-contact-consent-role-plan.native.test.mjs
+192,238,242,J,Remaining policy and trigger closure
+193,1,49,J,"Dated operator decisions, source and provider observations"
+193,50,62,J,Superseded schedule
+193,63,95,J,Go/no-go evidence and independent approvals
+193,96,114,J,Order of operations and recovery
+194,1,8,J,Review artifact provenance
+194,9,13,R,scripts/migration/neon-direct-table-role-plan.sql
+194,14,17,J,Route ownership remains a separate security boundary
+194,18,24,E,scripts/migration/direct-table-authorization.test.mjs
+194,25,87,R,scripts/migration/neon-direct-table-role-plan.sql
+194,88,101,J,Bounded manual callsite review
+194,102,103,E,scripts/migration/direct-table-authorization.test.mjs
+194,104,105,J,AST inference limitations
+194,106,118,R,"scripts/migration/neon-direct-table-role-plan.sql, scripts/migration/neon-view-role-plan.sql"
+194,119,120,J,Check combined permissive policies
+194,121,129,R,scripts/migration/neon-direct-table-role-plan.sql
+194,130,139,J,External inherited grant and archive checks
+194,140,148,E,scripts/migration/direct-table-authorization.test.mjs
+194,149,152,J,Synthetic fixture scope
+194,153,157,R,"scripts/migration/direct-table-authorization.mjs, scripts/migration/direct-table-authorization.test.mjs"
+194,158,169,E,scripts/migration/direct-table-authorization.test.mjs
+194,170,185,R,"src/pages/api/v1/acquisition/events.ts, src/pages/api/console/acquisition.ts"
+194,186,193,J,Effective policy composition and server trust
+194,194,198,E,scripts/migration/direct-table-authorization.test.mjs
+194,199,199,J,Remaining hosted checks
+195,1,6,E,src/proxy.migration.test.ts
+195,7,27,J,"Source quiescence, real accounts and recovery"
+195,28,43,J,Independent freeze evidence and external writers
+195,44,49,J,Production cookie custody and holder participation
+196,1,26,J,Specific source and target compatibility observations
+196,27,29,R,supabase/migrations
+196,30,34,J,Remaining parity limitations
+197,1,5,J,Reconstruction provenance
+197,6,8,R,src/server/config/backends.ts
+197,9,15,E,scripts/migration/audit-query-surface.test.mjs
+197,16,17,J,Dynamic review scope
+197,18,23,R,src/server/db/neon-client.ts
+197,24,36,E,src/server/db/neon-client.database.test.ts
+197,37,40,J,External parity gap
+197,41,46,E,src/server/db/neon.test.ts
+197,47,50,E,src/server/retention/neon-routing.database.test.ts
+197,51,59,J,Historical dynamic-call review and unknown future callers
+198,1,14,J,"Owner-approved delay, provider scope and activation order"
+198,15,23,R,src/server/services/neon-queue-wake.ts
+198,24,39,E,src/server/services/neon-queue-wake.test.ts
+198,40,46,J,Operational delay and hosted lifecycle
+198,47,55,E,"scripts/ops-hosting.test.mjs, src/__tests__/worker.queue-wake.test.ts"
+198,56,68,J,Illustrative compute budget and deployment caveats
+198,69,76,J,Provisioning decisions
+198,77,86,R,scripts/migration/neon-queue-role-plan.sql
+198,87,93,J,Effective privileges and live checks
+198,94,100,E,src/server/retention/neon-routing.database.test.ts
+198,101,112,J,Provider readiness and deployment verification
+198,113,125,R,scripts/migration/neon-partition-role-plan.sql
+198,126,130,J,Imported schema and inherited grant gaps
+198,131,139,E,scripts/migration/neon-queue-partition.native.test.mjs
+198,140,158,J,External scheduling authorization and review artifact
+198,159,161,E,scripts/migration/neon-queue-partition.native.test.mjs
+198,162,182,R,"scripts/migration/neon-queue-role-plan.sql, scripts/migration/neon-partition-role-plan.sql"
+198,183,187,E,scripts/migration/neon-queue-partition.native.test.mjs
+198,188,192,J,Source observations and combined grant risks
+198,193,200,E,scripts/migration/neon-queue-partition.native.test.mjs
+198,201,216,J,Outstanding live validation
+198,217,221,J,Prior native run and sandbox scope
+198,222,224,E,scripts/migration/neon-queue-partition.native.test.mjs
+198,225,228,J,Scope of remaining evidence
+199,1,13,J,"Provenance, authoritative source and owner boundaries"
+199,14,22,J,Historical validation scope
+199,23,52,J,"Backup, test and failed publication receipt"
+199,53,74,J,Unresolved cutover gates at reconstruction time
+200,1,4,J,Scope of past validation
+200,5,9,E,"src/proxy.migration.test.ts, src/server/config/rehearsal.test.ts"
+200,10,12,E,src/server/config/rehearsal.test.ts
+200,13,23,E,"src/server/config/rehearsal.test.ts, src/ui/auth/browser-auth-client.test.ts"
+200,24,29,J,Residual read/write and provider risks
+200,30,34,R,"src/server/db/supabase.ts, src/server/services/listing-media-storage.ts, src/server/storage/evidence-storage.ts"
+200,35,37,J,External readiness and approvals
+200,38,41,R,src/server/config/rehearsal.test.ts
+200,42,43,J,Live proof gaps
+200,44,49,E,"src/ui/media/cover-image.test.ts, src/server/storage/legacy-locators.test.ts"
+200,50,51,J,Data and locator parity gaps
+200,52,52,R,src/server/storage/evidence-storage.test.ts
+201,1,18,E,scripts/migration/restore-section-order.native.test.mjs (synthetic only)
+201,19,27,J,Dependency-specific ordering and isolation
+201,28,54,E,scripts/migration/restore-section-order.native.test.mjs
+201,55,68,J,Limits of trigger suppression and review needs
+201,69,70,R,scripts/migration/restore-section-order.native.test.mjs
+201,71,80,J,Prior schema observations and nontransactional risks
+201,81,90,R,scripts/migration/restore-section-order.native.test.mjs
+201,91,104,J,Native run history and evidence limits
+202,1,10,J,Dated checkout change and rerun boundary
+202,11,17,R,scripts/migration/neon-protected-checkout.native.test.mjs
+202,18,26,E,scripts/migration/neon-protected-checkout.native.test.mjs
+202,27,41,J,Reduced fixture scope and distinct sandbox
+202,42,63,J,Historical composition results
+202,64,80,J,Observed transitive dependencies and geo failures
+202,81,89,E,scripts/migration/neon-residual-ownership-role-plan.sql
+202,90,104,J,"Trigger branches, external profile and confinement limitations"
+202,105,118,E,scripts/migration/neon-schema-composition.native.test.mjs
+202,119,127,J,Bound review artifact identities and rendering
+202,128,140,E,scripts/migration/neon-schema-composition.native.test.mjs
+202,141,150,R,scripts/migration/neon-schema-composition.native.test.mjs
+202,151,170,J,External report references and evidence limits
+202,171,181,E,scripts/migration/neon-residual-ownership-role-plan.sql
+202,182,202,J,Nested helper decisions and ownership results
+202,203,223,J,Specific historical catalog parity and missing definition coverage
+202,224,229,E,scripts/migration/neon-schema-composition.native.test.mjs
+202,230,238,J,Distinction between fixture and hosted roles
+202,239,249,E,"scripts/migration/neon-source-policy-retirement.sql, scripts/migration/neon-schema-composition.native.test.mjs"
+202,250,261,J,Residual reference limits and archive-bound policy review
+203,1,11596,E,"scripts/migration/object-transform-manifest.test.mjs (structured contract, outside prose budget)"
+204,1,10,J,Review artifact provenance
+204,11,16,R,docs/neon-schema-review-inventory.json
+204,17,21,J,Ownership and partition review gap
+204,22,27,R,docs/neon-schema-review-inventory.json
+204,28,30,J,Provider replacement scope
+204,31,36,E,scripts/migration/neon-queue-partition.native.test.mjs
+204,37,61,J,Historical dependency and masked literal findings
+204,62,70,E,scripts/migration/rehearsal-restore.test.mjs
+204,71,86,J,Archive-specific review and snapshot limits
+204,87,94,R,scripts/migration/object-transform-manifest.mjs
+204,95,111,E,scripts/migration/object-transform-manifest.test.mjs
+204,112,113,J,Out-of-band digest custody
+204,114,117,E,scripts/migration/object-transform-manifest.test.mjs
+204,118,125,J,Limits of structural and signature evidence
+204,126,129,R,scripts/migration/object-transform-manifest.mjs
+204,130,139,J,Remaining restoration admission requirements
+204,140,151,E,scripts/migration/object-transform-manifest.test.mjs
+204,152,168,J,Independent catalog observations and limitations
+205,1,10,J,Reconstruction scope and live evidence gaps
+205,11,21,R,"src/server/idempotency/response-envelope.ts, src/server/idempotency/middleware.ts"
+205,22,32,J,Credential custody and limits of key-name inference
+205,33,52,J,Authorized aggregate review and rollback requirements
+206,1,26,J,"Review scope, evidence identifiers and source observations"
+206,27,36,J,Server authorization boundary and policy semantics
+206,37,51,R,"scripts/migration/neon-view-role-plan.sql, supabase/migrations"
+206,52,59,E,scripts/migration/neon-views.native.test.mjs
+206,60,66,J,Combined privilege risk beyond view ACLs
+206,67,78,R,"src/server/services/console-acquisition-dashboard.ts, src/pages/api/console/acquisition.ts"
+206,79,86,J,Overlapping privilege closure
+206,87,104,R,scripts/migration/neon-views.native.test.mjs
+206,105,111,J,Synthetic schema limits
+206,112,120,E,scripts/migration/neon-views.native.test.mjs
+206,121,126,J,Prior host results and live evidence gap
+207,1,3,R,e2e/integration/notification-settings.spec.ts
+207,4,5,E,src/server/services/notifications-dispatch.test.ts
+207,6,9,E,src/__tests__/database/notification-eligibility.test.ts
+207,10,18,R,src/shared/notification-settings.ts
+207,19,19,E,e2e/integration/notification-settings.spec.ts
+207,20,23,J,playwright.config.ts
+207,24,36,R,e2e/integration/notification-settings.spec.ts
+207,37,39,J,e2e/integration/notification-settings.spec.ts
+208,1,7,J,Assess live traffic and user impact
+208,8,14,E,src/server/internal-cron-auth.test.ts
+208,15,20,R,src/pages/api/internal/cron/observability-alerts.ts
+208,21,24,J,Skipped checks do not prove health
+208,25,44,R,src/server/observability/alerts.ts
+208,45,74,J,Incident triage and desired service objectives
+208,75,78,R,"supabase/migrations, src/server/observability/alerts.ts"
+208,79,79,J,Missing evidence caveat
+209,1,293,E,"scripts/validate-openapi-coverage.mjs (structured contract, outside prose budget)"
+210,1,10,R,docs/openapi-v1.yaml
+210,11,14,J,docs/openapi-v1.yaml
+210,15,16,E,scripts/validate-openapi-coverage.mjs
+210,17,19,R,docs/openapi-v1.yaml
+210,20,45,J,docs/openapi-v1.yaml
+211,1,6043,E,"npm run openapi:lint (structured contract, outside prose budget)"
+212,1,6,E,e2e/integration/owner-deals.spec.ts
+212,7,10,R,src/shared/owner-deals.ts
+212,11,14,E,src/server/services/owner-deal-visibility.test.ts
+212,15,18,E,e2e/testerarmy/owner-deal-visibility.e2e.ts
+212,19,21,R,src/pages/api/v1/owner/deals.ts
+213,1,4,R,src/pages/api/v1/auth/[action].ts
+213,5,9,E,src/server/services/owner-login-email.test.ts
+213,10,11,R,docs/openapi-route-coverage.json
+213,12,15,E,src/ui/auth/MagicLinkReturn.test.tsx
+213,16,18,E,e2e/testerarmy/magic-link-recovery.e2e.ts
+213,19,23,R,src/ui/auth/MagicLinkReturn.test.tsx
+213,24,25,R,e2e/testerarmy/mission-recovery.e2e.ts
+214,1,10,R,src/shared/project-missions/types.ts
+214,11,14,E,src/shared/project-missions/planner.test.ts
+214,15,16,J,src/shared/project-missions/planner.ts
+214,17,34,E,src/shared/project-missions/planner.test.ts
+214,35,46,E,e2e/testerarmy/project-missions.e2e.ts
+214,47,51,R,src/ui/project-missions/ProjectDetailPage.tsx
+214,52,57,E,src/server/services/project-missions.security.test.ts
+214,58,63,J,src/server/policy/buy-mission-guard.ts
+214,64,76,E,src/server/services/project-missions.database.test.ts
+214,77,79,E,src/shared/project-missions/planner.test.ts
+214,80,84,E,src/server/services/project-missions.database.test.ts
+214,85,101,R,src/server/http/project-missions.ts
+214,102,103,E,src/server/middleware/project-missions.replay-guard.test.ts
+214,104,105,E,src/server/middleware/project-missions.audit.test.ts
+214,106,110,E,e2e/testerarmy/project-missions.e2e.ts
+214,111,113,E,src/server/services/project-missions.database.test.ts
+214,114,119,J,supabase/migrations/20261023163719_project_office_missions_v1.sql
+214,120,130,R,e2e/testerarmy/project-missions.e2e.ts
+215,1,15,R,e2e/testerarmy/protected-checkout.e2e.ts
+215,16,20,E,e2e/integration/protected-checkout.spec.ts
+215,21,28,E,supabase/migrations/20261119010000_protected_checkout_v1.sql
+215,29,33,J,supabase/migrations/20261119010000_protected_checkout_v1.sql
+215,34,45,E,e2e/integration/protected-checkout.spec.ts
+215,46,49,R,src/server/services/protected-checkout.ts
+215,50,51,J,src/server/services/escrows.ts
+215,52,56,J,e2e/integration/protected-checkout.spec.ts
+215,57,72,R,docs/openapi-v1.yaml
+215,73,78,E,e2e/integration/protected-checkout.spec.ts
+215,79,83,R,docs/openapi-v1.yaml
+215,84,93,E,e2e/integration/protected-checkout.spec.ts
+215,94,97,J,e2e/integration/protected-checkout.spec.ts
+215,98,103,J,supabase/migrations/20261119010000_protected_checkout_v1.sql
+215,104,111,R,package.json
+215,112,115,J,e2e/integration/protected-checkout.spec.ts
+216,1,11,E,scripts/verify-queue-event-dispatch.mjs
+216,12,22,E,scripts/verify-notification-schedule.mjs
+216,23,23,J,scripts/verify-notification-schedule.mjs
+216,24,26,R,wrangler.jsonc
+216,27,34,J,scripts/verify-queue-event-dispatch.mjs
+216,35,40,E,supabase/migrations/20260928210921_queue_event_dispatch.sql
+216,41,46,J,scripts/verify-queue-event-dispatch.mjs
+216,47,49,R,supabase/migrations/20260928210921_queue_event_dispatch.sql
+216,50,55,R,src/server/services/notifications-dispatch.ts
+216,56,58,J,src/server/services/notifications-dispatch.ts
+216,59,60,E,scripts/verify-notification-schedule.mjs
+216,61,68,J,scripts/vercel-ignore-build.mjs
+216,69,75,R,scripts/verify-queue-event-dispatch.mjs
+216,76,86,R,scripts/verify-queue-event-dispatch.mjs
+216,87,90,J,scripts/verify-queue-event-dispatch.mjs
+216,91,110,J,supabase/migrations/20260928211927_restrict_queue_transport_access.sql
+216,111,114,J,supabase/migrations/20260928220905_notification_eligibility_schedule.sql
+216,115,116,R,supabase/migrations/20260928220905_notification_eligibility_schedule.sql
+216,117,117,J,scripts/verify-notification-schedule.mjs
+216,118,118,E,src/__tests__/database/notification-eligibility.test.ts
+216,119,131,R,scripts/verify-notification-schedule.mjs
+216,132,136,E,src/__tests__/database/notification-eligibility.test.ts
+216,137,138,J,scripts/verify-notification-schedule.mjs
+217,1,14,R,supabase/migrations/20260216110000_deals_rpc_add_type_merchant.sql
+217,15,27,R,supabase/migrations/20260216110000_deals_rpc_add_type_merchant.sql
+217,28,33,E,src/__tests__/database/feed-ranking.test.ts
+217,34,70,R,supabase/migrations/20260216101039_listing_rpcs_add_delivery_method.sql
+217,71,77,E,src/__tests__/database/feed-ranking.test.ts
+218,1,9,R,scripts/agents/ti-265-run.mjs
+218,10,13,R,package.json
+218,14,17,R,scripts/agents/ti-265-utils.mjs
+218,18,34,J,scripts/agents/ti-265-run.mjs
+218,35,40,R,scripts/agents/ti-265-run.mjs
+218,41,55,J,scripts/agents/ti-265-run.mjs
+218,56,62,R,scripts/agents/ti-265-curator.mjs
+218,63,67,R,scripts/agents/ti-265-buyer.mjs
+218,68,75,R,scripts/agents/ti-265-run.mjs
+219,1,12,J,Owner-authorized scope and retired staging
+219,13,21,E,"src/__tests__/scripts/assert-non-prod-target.test.ts, src/__tests__/pages-api/v1/sandbox/reset.test.ts"
+219,22,22,R,e2e/testerarmy/historical-fixtures.ts
+219,23,24,E,"scripts/lib/assert-non-prod-target.mjs, src/__tests__/scripts/migration-export-guards.test.ts"
+219,25,27,R,e2e/integration/sdk-mcp-journey.spec.ts
+219,28,30,J,Secret custody and live target verification
+219,31,36,R,"playwright.config.ts, e2e.config.ts, e2e/integration/helpers/env.ts"
+219,37,37,E,scripts/ops-hosting.test.mjs (tracked config only)
+219,38,40,J,Choosing fixture scope
+219,41,57,R,"scripts/smoke-api.mjs, docs/openapi-v1.yaml"
+219,58,61,J,Proportional evidence
+219,62,62,R,".github/workflows/ci.yml, .github/workflows/historical-corpus.yml"
+219,63,64,J,Independent publication decision
+220,1,14,J,Owner-governed workflow and independent service scope
+220,15,26,E,"scripts/test-verify-local.mjs, scripts/git-hooks.test.mjs"
+220,27,30,J,Trusted code and isolation limits
+220,31,35,E,"scripts/verify-local.config.test.mjs, scripts/verify-local.mjs"
+220,36,45,J,Production approval and recovery compatibility
+220,46,49,R,".github/workflows/mcp-release.yml, .github/workflows/sdk-release.yml"
+221,1,4,J,Retired target and fixture scope
+221,5,5,E,src/__tests__/pages-api/v1/sandbox/reset.test.ts
+221,6,20,J,Local runtime prerequisites
+221,21,35,R,".env.example, playwright.config.ts"
+221,36,39,E,src/__tests__/scripts/assert-non-prod-target.test.ts
+221,40,87,R,"package.json, docs/openapi-v1.yaml, e2e/integration/sandbox-ebike-fixtures.spec.ts"
+221,88,91,J,Retired provisioning scope
+221,92,115,R,package.json
+221,116,119,J,Synthetic fixture boundary
+221,120,122,E,src/__tests__/pages-api/v1/sandbox/reset.test.ts
+221,123,126,J,Local stack lifecycle
+222,1,6,J,src/lib/smartphone-comparison.ts
+222,7,18,E,e2e/testerarmy/comparison-live/comparison.e2e.ts
+222,19,21,E,src/server/services/smartphone-comparison.security.test.ts
+222,22,24,R,src/lib/smartphone-comparison.ts
+222,25,26,J,src/lib/smartphone-passport.ts
+222,27,30,E,e2e/testerarmy/passport-missions-live/missions.e2e.ts
+222,31,48,E,src/lib/smartphone-comparison.test.ts
+222,49,53,E,src/lib/smartphone-comparison.test.ts
+222,54,56,R,docs/openapi-v1.yaml
+222,57,61,E,src/server/services/smartphone-comparison.security.test.ts
+222,62,62,E,e2e/testerarmy/smartphone-comparison.recovery.e2e.ts
+222,63,66,R,docs/openapi-v1.yaml
+222,67,75,E,e2e/testerarmy/comparison-live/fixtures.ts
+222,76,88,J,e2e.config.ts
+222,89,90,R,e2e.config.ts
+222,91,93,J,verify-local.config.json
+223,1,5,J,src/lib/smartphone-mission.ts
+223,6,18,E,e2e/testerarmy/passport-missions-live/missions.e2e.ts
+223,19,24,E,e2e/testerarmy/passport-mission.recovery.e2e.ts
+223,25,29,E,e2e/testerarmy/passport-missions-live/missions.e2e.ts
+223,30,42,E,src/lib/smartphone-mission.test.ts
+223,43,47,E,src/lib/smartphone-mission-query.test.ts
+223,48,56,E,src/__tests__/database/smartphone-missions.test.ts
+223,57,64,E,e2e/testerarmy/passport-missions-live/missions.e2e.ts
+223,65,79,R,docs/openapi-v1.yaml
+223,80,86,J,supabase/migrations/20261022192326_smartphone_passport_missions_v1.sql
+223,87,93,E,src/__tests__/database/smartphone-missions.test.ts
+223,94,98,R,src/server/services/owner-buy-missions.ts
+223,99,100,J,src/server/services/watchlist-backfill-queue.ts
+223,101,108,E,src/server/services/watchlist-backfill-queue.test.ts
+223,109,116,E,src/__tests__/database/watchlist-backfill-progress.test.ts
+223,117,123,J,src/server/services/smartphone-mission-matching.ts
+223,124,128,E,src/server/services/watchlist-match-queue.test.ts
+223,129,129,J,src/server/services/watchlist-match-queue.ts
+223,130,137,J,e2e.config.ts
+223,138,139,E,e2e/testerarmy/passport-missions-live/fixtures.ts
+223,140,149,R,e2e.config.ts
+223,150,158,R,e2e/testerarmy/passport-missions-live/missions.e2e.ts
+223,159,167,R,e2e/testerarmy/passport-mission.recovery.e2e.ts
+223,168,172,J,src/__tests__/database/smartphone-missions.test.ts
+224,1,5,J,src/lib/smartphone-passport.ts
+224,6,12,R,src/lib/smartphone-passport.ts
+224,13,16,E,e2e/testerarmy/smartphone-passport.client.e2e.ts
+224,17,19,E,src/__tests__/mcp/stdio.integration.test.ts
+224,20,24,E,e2e/testerarmy/smartphone-passport.client.e2e.ts
+224,25,28,E,src/server/services/smartphone-passports.security.test.ts
+224,29,33,E,src/server/http/smartphone-passport.security.test.ts
+224,34,36,J,src/server/http/smartphone-passport.ts
+224,37,39,E,src/server/services/smartphone-passports.security.test.ts
+224,40,41,E,src/server/middleware/smartphone-passport.audit.test.ts
+224,42,46,E,src/__tests__/database/smartphone-passports.test.ts
+224,47,49,E,e2e/testerarmy/smartphone-passport.client.e2e.ts
+224,50,66,R,docs/openapi-v1.yaml
+224,67,84,R,src/__tests__/database/smartphone-passports.test.ts
+224,85,88,J,e2e/testerarmy/smartphone-passport.client.e2e.ts
+224,89,98,R,e2e.config.ts
+224,99,105,J,supabase/migrations/20261022150537_smartphone_passports_v1.sql
+225,1,10,J,src/content/seo-routes.ts
+225,11,11,E,src/__tests__/pages/marketing-ssr-schema.test.tsx
+225,12,12,J,src/ui/seo/JsonLd.tsx
+225,13,14,E,e2e/testerarmy/structured-data.e2e.ts
+225,15,15,J,e2e/testerarmy/structured-data.e2e.ts
+225,16,28,E,e2e/testerarmy/structured-data.e2e.ts
+225,29,30,R,src/content/seo-routes.ts
+225,31,48,J,e2e/testerarmy/structured-data.e2e.ts
+225,49,56,J,e2e.config.ts
+225,57,71,R,e2e/testerarmy/structured-data.e2e.ts
+225,72,79,R,e2e/testerarmy/structured-data.e2e.ts
+225,80,82,J,verify-local.config.json
+225,83,112,J,e2e/testerarmy/structured-data.e2e.ts
+226,1,8,J,Runner choice and change scope
+226,9,14,E,scripts/ops-hosting.test.mjs
+226,15,17,J,New report layout qualification and supported platforms
+226,18,24,R,"e2e/testerarmy/production/public-fixtures.ts, node_modules/@e2e-dev/web"
+226,25,37,R,"package.json, e2e.config.ts"
+226,38,40,J,Windows launch workaround
+226,41,48,R,"e2e/testerarmy/run.mjs, e2e.config.ts"
+226,49,51,J,Actual target and fixture selection
+226,52,59,E,scripts/lib/assert-non-prod-target.mjs
+226,60,61,J,Evidence destination
+226,62,76,R,"package.json, e2e/testerarmy/run.mjs"
+226,77,79,J,Scope of intercepted evidence
+226,80,89,E,e2e/testerarmy/keys-next-url.e2e.ts
+226,90,97,E,e2e/testerarmy/structured-data.e2e.ts
+226,98,114,R,"e2e/testerarmy/passport-missions-live/fixtures.ts, e2e/testerarmy/comparison-live/fixtures.ts"
+226,115,131,R,"e2e/testerarmy/mission-live/fixtures.ts, package.json"
+226,132,137,J,Redis fixture setup and evidence limits
+226,138,142,E,e2e/testerarmy/mission-live/fixtures.ts
+226,143,146,J,Private report handling
+226,147,161,R,"package.json, e2e/testerarmy/mission-recovery.e2e.ts"
+226,162,163,J,WebMCP evidence limits
+226,164,169,R,e2e/testerarmy/commerce-live/fixtures.ts
+226,170,171,J,Concurrency caveat
+226,172,186,R,"e2e/testerarmy/commerce-live/lifecycle.e2e.ts, package.json"
+226,187,188,J,Matching origin and Redis fixture choice
+226,189,193,E,e2e/testerarmy/commerce-live/fixtures.ts
+226,194,207,R,"e2e/testerarmy/run-commerce-production.mjs, e2e/testerarmy/commerce-live/production-support.ts"
+226,208,210,J,Protected reports
+226,211,227,E,"e2e/testerarmy/production/public-fixtures.ts, e2e/testerarmy/production/public-surfaces.e2e.ts"
+226,228,229,J,Scope of deployment evidence
+226,230,255,J,Cross-language setup and isolated runner recipe
+226,256,258,R,e2e/integration/sdk-mcp-journey.spec.ts
+226,259,261,J,Private traces and hosted evidence limits
+226,262,265,R,e2e/testerarmy/browse.agent.e2e.ts
+226,266,275,J,Optional provider approval and separate login
+226,276,278,R,e2e.config.ts
+226,279,281,J,Live versus cached model evidence
+226,282,287,R,e2e/testerarmy/explore-host.mjs
+226,288,290,J,Qualification scope
+226,291,305,R,"docs/testerarmy-parity.json, e2e/testerarmy/run-historical.mjs"
+226,306,312,R,".github/workflows/ci.yml, .github/workflows/historical-corpus.yml"
+226,313,316,E,"verify-local.config.json, e2e/testerarmy/evidence.test.mjs"
+226,317,329,E,"e2e/testerarmy/evidence.test.mjs, e2e/testerarmy/manifest.mjs"
+226,330,333,J,Canonical evidence retention
+226,334,347,E,"e2e/testerarmy/bundle.mjs, e2e/testerarmy/evidence.test.mjs"
+226,348,351,R,.github/workflows/ci.yml
+226,352,355,J,Restore and verify workflow evidence separately
+226,356,361,J,Browser-only target scope
+227,1,1147,E,"e2e/testerarmy/run-historical.mjs (structured contract, outside prose budget)"
+228,1,8,J,Select affected journeys and backend
+228,9,19,E,src/server/middleware/console-ops-identity.test.ts
+228,20,23,J,Hosted session and synthetic data scope
+228,24,28,R,"e2e/ui, e2e/integration, e2e/testerarmy/historical"
+228,29,38,E,"e2e/integration/console-listings-threads-approvals.spec.ts, e2e/testerarmy/historical/console-audit.e2e.ts (partial)"
+228,39,46,E,"e2e/testerarmy/historical/console-security.e2e.ts, src/server/middleware/console-ops-identity.test.ts (partial)"
+228,47,50,J,Private proof retention and integration limits
+229,1,17,R,package.json scripts eval:webmcp:*
+229,18,19,J,Evidence age
+229,20,29,R,package.json
+229,30,40,J,"Scope of isolated tests, native and model claims"
+229,41,41,R,scripts/evaluate-webmcp-selection.mjs
+230,1,6,J,Historical scope
+230,7,9,E,"src/webmcp/tools/index.test.ts, src/webmcp/http.test.ts"
+230,10,15,E,"e2e/integration/{mission-owner-approval,offer-actions,contact-reveal}.spec.ts"
+230,16,20,E,"src/webmcp/{adapter,http,security/sanitize,security/output-cap,tools/collab-tools}.test.ts"
+230,21,23,E,"e2e/integration/{webmcp-submission-journey,sandbox-ebike-fixtures,sandbox-seller-autopilot}.spec.ts"
+230,24,25,E,src/webmcp/confirm/ConfirmModalHost.test.tsx
+230,26,28,J,Planner and native evidence limits
+231,1,8,J,Binding license terms
+232,1,6,R,packages/clawdeals-mcp/mcp-server.mjs
+232,7,14,J,Registry troubleshooting
+232,15,30,R,packages/clawdeals-mcp/bin/clawdeals-mcp.mjs
+232,31,46,J,Setup and credential custody
+232,47,92,R,scripts/mcp/install.mjs
+232,93,103,J,External client qualification
+232,104,111,R,packages/clawdeals-mcp/mcp-server.mjs
+233,1,1,R,"Site verification token, no instruction"
+234,1,10,J,Public release history
+234,11,17,E,scripts/validate-skill-pack.mjs (current version only)
+234,18,101,J,Public release history
+235,1,12,J,Client setup and consent
+235,13,235,E,scripts/smoke-skill-examples.mjs (authorized fixtures only)
+235,236,254,J,Manual device and account qualification
+235,255,343,E,"e2e/integration/connect-exchange.spec.ts, e2e/integration/connect-claim.spec.ts"
+235,344,374,J,Revocation verification on the installed client
+236,1,6,J,No SLA or live evidence
+236,7,17,R,"public/skill.json, src/pages"
+236,18,26,J,Reachability limits and support decisions
+237,1,6,J,Public positioning and pricing uncertainty
+237,7,37,R,src/pages and public/skill.json
+238,1,10,R,src/server/policy/policy.ts
+238,11,28,J,Least privilege and buyer risk
+238,29,51,E,src/server/policy/policy.test.ts
+238,52,120,J,Example risk profiles require human selection
+238,121,168,R,src/server/policy/policy.ts
+238,169,184,E,"src/server/policy/evaluate.test.ts, e2e/integration/contact-reveal.spec.ts"
+238,185,204,J,Abuse decisions and troubleshooting
+239,1,19,J,Public pricing status and purchase authority
+240,1,10,J,Public pricing status and purchase authority
+241,1,12,R,docs/openapi-v1.yaml
+241,13,21,E,src/server/middleware/with-api-middlewares.scopes.test.ts
+241,22,198,R,docs/openapi-v1.yaml
+241,199,211,E,src/__tests__/pages-api/v1/events/stream.test.ts
+241,212,217,J,Examples do not authorize actions
+241,218,273,R,docs/openapi-v1.yaml and src/pages/api/v1
+241,274,527,E,"scripts/smoke-skill-examples.mjs (core flows), e2e/integration/offer-actions.spec.ts"
+241,528,608,E,"e2e/integration/contact-reveal.spec.ts, src/__tests__/pages-api/v1/events/stream.test.ts"
+242,1,9,E,scripts/validate-skill-pack.mjs
+242,10,28,J,"External execution, credential and reporting boundaries"
+243,1,66,E,scripts/sync-skill-public.mjs and scripts/validate-skill-pack.mjs
+244,1,51,E,"scripts/validate-skill-pack.mjs, scripts/sync-skill-public.mjs"
+244,52,57,J,Client trust and execution scope
+244,58,67,R,public/skill.json
+244,68,101,J,"Consumer installation, setup and consent"
+244,102,148,E,e2e/integration/connect-exchange.spec.ts
+244,149,164,J,"Supply chain, spending and disclosure decisions"
+244,165,178,E,src/server/idempotency and e2e/integration/offer-actions.spec.ts
+244,179,201,R,"src/server/rate-limit, src/server/http/errors.ts"
+244,202,210,E,scripts/repository.test.mjs
+244,211,230,J,User recovery and escalation
+245,1,9,J,"Local-only consent, no commercial entitlement"
+245,10,26,J,Account setup
+245,27,34,R,scripts/dev-chatgpt-local.mjs
+245,35,43,E,e2e/testerarmy/mission-live/chatgpt-local.e2e.ts
+245,44,58,J,Independent consent flow
+245,59,62,R,scripts/agents/chatgpt-local/pilot.mjs
+245,63,70,J,Provider cost and credentials
+245,71,78,R,scripts/agents/chatgpt-local/pilot.mjs
+245,79,112,J,"Revocation, real comparison cost, private profile cleanup"
+245,113,128,E,e2e/testerarmy/chatgpt-local-recovery.e2e.ts
+245,129,137,J,Qualification boundaries and external terms
+246,1,8,J,Binding license terms
+247,1,13,J,Consumer installation and usage
+247,14,89,R,sdk/python
+247,90,94,E,scripts/verify-sdk.sh
+247,95,110,R,sdk/python
+247,111,114,E,scripts/verify-sdk.sh
+247,115,117,J,License
+248,1,8,J,Binding license terms
+249,1,13,J,Consumer installation and usage
+249,14,73,R,sdk/typescript
+249,74,78,E,scripts/verify-sdk.sh
+249,79,94,R,sdk/typescript
+249,95,98,E,scripts/verify-sdk.sh
+249,99,101,J,License
+250,1,53,R,Installer source and content digests for .agents/skills. Remove with those snapshots.
+251,1,10,J,Public release history
+251,11,17,E,scripts/validate-skill-pack.mjs (current version only)
+251,18,101,J,Public release history
+252,1,6,J,No SLA or live evidence
+252,7,17,R,"public/skill.json, src/pages"
+252,18,26,J,Reachability limits and support decisions
+253,1,10,R,src/server/policy/policy.ts
+253,11,28,J,Least privilege and buyer risk
+253,29,51,E,src/server/policy/policy.test.ts
+253,52,120,J,Example risk profiles require human selection
+253,121,168,R,src/server/policy/policy.ts
+253,169,184,E,"src/server/policy/evaluate.test.ts, e2e/integration/contact-reveal.spec.ts"
+253,185,204,J,Abuse decisions and troubleshooting
+254,1,9,E,scripts/validate-skill-pack.mjs
+254,10,28,J,"External execution, credential and reporting boundaries"
+255,1,51,E,"scripts/validate-skill-pack.mjs, scripts/sync-skill-public.mjs"
+255,52,57,J,Client trust and execution scope
+255,58,67,R,public/skill.json
+255,68,101,J,"Consumer installation, setup and consent"
+255,102,148,E,e2e/integration/connect-exchange.spec.ts
+255,149,164,J,"Supply chain, spending and disclosure decisions"
+255,165,178,E,src/server/idempotency and e2e/integration/offer-actions.spec.ts
+255,179,201,R,"src/server/rate-limit, src/server/http/errors.ts"
+255,202,210,E,scripts/repository.test.mjs
+255,211,230,J,User recovery and escalation
+256,1,12,J,Client setup and consent
+256,13,235,E,scripts/smoke-skill-examples.mjs (authorized fixtures only)
+256,236,254,J,Manual device and account qualification
+256,255,343,E,"e2e/integration/connect-exchange.spec.ts, e2e/integration/connect-claim.spec.ts"
+256,344,374,J,Revocation verification on the installed client
+257,1,12,R,docs/openapi-v1.yaml
+257,13,21,E,src/server/middleware/with-api-middlewares.scopes.test.ts
+257,22,198,R,docs/openapi-v1.yaml
+257,199,211,E,src/__tests__/pages-api/v1/events/stream.test.ts
+257,212,217,J,Examples do not authorize actions
+257,218,273,R,docs/openapi-v1.yaml and src/pages/api/v1
+257,274,527,E,"scripts/smoke-skill-examples.mjs (core flows), e2e/integration/offer-actions.spec.ts"
+257,528,608,E,"e2e/integration/contact-reveal.spec.ts, src/__tests__/pages-api/v1/events/stream.test.ts"
+258,1,21,J,Binding license terms
+259,1,8,J,Fork provenance and license
+259,9,16,E,src/__tests__/tooling/braces-security.test.ts
+259,17,18,R,package.json overrides
+259,19,26,J,Rejected alternatives and retirement conditions
+259,27,28,E,src/__tests__/tooling/braces-security.test.ts

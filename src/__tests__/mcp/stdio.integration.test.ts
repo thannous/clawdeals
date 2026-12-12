@@ -1,9 +1,13 @@
 import { fixturePort, listenFixture } from "../loopback-fixture";
+import { execFileSync } from "node:child_process";
 import http from "node:http";
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import manifest from "../../../packages/clawdeals-mcp/package.json";
+
+const cli = "packages/clawdeals-mcp/" + manifest.bin["clawdeals-mcp"];
 
 type CapturedRequest = {
   method: string;
@@ -156,7 +160,7 @@ describe("MCP stdio server (integration)", () => {
   it("exposes 21 tools and forwards REST calls with origin + idempotency", async () => {
     const transport = new StdioClientTransport({
       command: "node",
-      args: ["packages/clawdeals-mcp/bin/clawdeals-mcp.mjs", "stdio"],
+      args: [cli, "stdio"],
       cwd: process.cwd(),
       stderr: "pipe",
       env: {
@@ -170,6 +174,8 @@ describe("MCP stdio server (integration)", () => {
     const client = new Client({ name: "mcp-test-client", version: "0.0.0" });
     try {
       await client.connect(transport);
+      expect(client.getServerVersion()?.version).toBe(manifest.version);
+      expect(execFileSync(process.execPath, [cli, "--version"], { encoding: "utf8" }).trim()).toBe(manifest.version);
       const list = await client.listTools();
       expect(list.tools.length).toBe(21);
 
@@ -265,6 +271,62 @@ describe("MCP stdio server (integration)", () => {
     }
   }, 30000);
 
+  it("dispatches business writes only with an idempotency header and never on dry runs", async () => {
+    const id = "11111111-1111-4111-8111-111111111111";
+    const offer = { amount: 250, currency: "EUR", expires_at: "2030-01-01T00:00:00Z" };
+    const writes: Record<string, Record<string, unknown>> = {
+      "deals.create": { title: "Test", url: "https://example.com", price: 250, currency: "EUR", expires_at: offer.expires_at },
+      "deals.update": { deal_id: id, price: 250 },
+      "deals.delete": { deal_id: id },
+      "deals.vote": { deal_id: id, direction: "up", reason: "Fair price" },
+      "watchlists.create": { criteria: { tags: ["gpu"] } },
+      "listings.create": { title: "GPU", category: "hardware", condition: "GOOD", price: { amount: 250, currency: "EUR" }, publish: true },
+      "listings.update": { listing_id: id, title: "GPU" },
+      "offers.create": { listing_id: id, ...offer },
+      "offers.counter": { offer_id: id, ...offer },
+      "offers.accept": { offer_id: id },
+      "offers.decline": { offer_id: id },
+      "offers.cancel": { offer_id: id }
+    };
+    const client = new Client({ name: "mcp-write-contract", version: "0.0.0" });
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [cli, "stdio"],
+      stderr: "pipe",
+      env: { CLAWDEALS_API_KEY: "dummy", CLAWDEALS_API_BASE: apiBase }
+    });
+    try {
+      await client.connect(transport);
+      const { tools } = await client.listTools();
+      const keyed = tools.filter((tool) => tool.inputSchema.required?.includes("idempotency_key"));
+      expect(keyed.map((tool) => tool.name).sort()).toEqual(Object.keys(writes).map((name) => "clawdeals." + name).sort());
+      for (const [action, fields] of Object.entries(writes)) {
+        const name = "clawdeals." + action;
+        const call = (extra: Record<string, unknown>) => client.callTool({ name, arguments: { ...fields, ...extra } });
+        for (const invalid of [{}, { idempotency_key: "" }, { idempotency_key: "x".repeat(129) }]) {
+          expect((await call(invalid)).structuredContent, action).toMatchObject({ ok: false, error: { code: "VALIDATION_ERROR" } });
+        }
+        const key = action.padEnd(128, "x");
+        const dry = await call({ idempotency_key: key, dry_run: true });
+        expect(dry.structuredContent, action).toMatchObject({ ok: false, error: { code: "NOT_SUPPORTED" } });
+        expect(captured, action).toHaveLength(0);
+
+        // Verify the outgoing request even for routes the loopback server doesn't implement.
+        await call({ idempotency_key: key, dry_run: false });
+        expect(captured, action).toHaveLength(1);
+        const [request] = captured.splice(0);
+        expect(["POST", "PATCH", "DELETE"], action).toContain(request.method);
+        expect(request.headers["idempotency-key"], action).toBe(key);
+        expect(request.url, action).not.toContain(key);
+        const body = JSON.parse(request.body || "{}");
+        expect(body, action).not.toHaveProperty("idempotency_key");
+        expect(body, action).not.toHaveProperty("dry_run");
+      }
+    } finally {
+      await client.close();
+    }
+  }, 30_000);
+
   it("supports bootstrap mode without API key and exposes connect.setup", async () => {
     const transport = new StdioClientTransport({
       command: "node",
@@ -327,6 +389,7 @@ describe("MCP stdio server (integration)", () => {
 
       const createReq = captured.find((r) => r.method === "POST" && r.url === "/api/v1/connect/sessions");
       expect(createReq).toBeTruthy();
+      expect(createReq?.headers["x-client-version"]).toBe(manifest.version);
       expect(String(createReq!.headers["idempotency-key"] || "")).not.toBe("");
 
       const pollReq = captured.find((r) => r.method === "GET" && r.url.startsWith("/api/v1/connect/sessions/"));

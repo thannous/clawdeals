@@ -3,6 +3,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { version } from "../mcp/version.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,18 +16,13 @@ function printHelp() {
   process.stdout.write(`clawdeals-mcp (stdio MCP server)\n\nUsage:\n  clawdeals-mcp                 Run the MCP stdio server\n  clawdeals-mcp install [args]  Install/update MCP client config\n  clawdeals-mcp setup [args]    Agent-initiated claim flow (no manual key copy)\n\nEnv:\n  CLAWDEALS_API_KEY      Optional for bootstrap mode; required for normal tool calls\n  CLAWDEALS_API_BASE     Optional (default: https://app.clawdeals.com/api)\n  CLAWDEALS_ORIGIN       Optional (default: mcp)\n  CLAWDEALS_TIMEOUT_MS   Optional (default: 15000)\n\nExamples:\n  npx clawdeals-mcp\n  npx clawdeals-mcp install\n  npx clawdeals-mcp setup -- --client claude-code\n  npx clawdeals-mcp install -- --file /path/to/mcp.json\n`);
 }
 
-function printVersion() {
-  // Keep in sync with package.json; used primarily for debugging.
-  process.stdout.write("0.2.3\n");
-}
-
 if (cmd === "-h" || cmd === "--help") {
   printHelp();
   process.exit(0);
 }
 
 if (cmd === "-v" || cmd === "--version") {
-  printVersion();
+  process.stdout.write(version + "\n");
   process.exit(0);
 }
 

@@ -110,7 +110,10 @@ const desired = [];
 for (const [srcName, outNames] of Object.entries(sources)) {
   const srcPath = path.join(srcDir, srcName);
   if (!fs.existsSync(srcPath)) fail(`missing source file: skills/clawdeals/${srcName}`);
-  const content = readUtf8(srcPath);
+  // Bundle names are case-sensitive. Only the hosted Markdown uses URL names.
+  const content = readUtf8(srcPath).replace(/\]\(\.\/([\w-]+\.md)(?=[#)])/g, (link, file) =>
+    sources[file] ? `](./${sources[file][0]}` : link
+  );
   for (const outName of outNames) {
     desired.push({ outPath: path.join(publicDir, outName), content });
   }

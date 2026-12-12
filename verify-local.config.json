@@ -24,6 +24,9 @@
     "scripts/install-git-hooks.mjs",
     "scripts/validate-i18n-page-contract.mjs",
     "scripts/validate-i18n-messages.mjs",
+    "scripts/validate-openapi-coverage.mjs",
+    "scripts/ops-hosting.test.mjs",
+    "scripts/repository.test.mjs",
     "scripts/validate-skill-pack.mjs",
     "scripts/sync-skill-public.mjs",
     ".redocly.yaml",
@@ -185,10 +188,18 @@
       "command": "npm run openapi:lint",
       "inputs": [
         "docs/openapi-v1.yaml",
+        "docs/openapi-route-coverage.json",
+        "src/pages/api/v1/**",
+        "scripts/validate-openapi-coverage.mjs",
         ".redocly.yaml",
         ".redocly.lint-ignore.yaml",
-        "package.json"
+        "package.json",
+        "packages/clawdeals-mcp/mcp/**"
       ]
+    },
+    {
+      "name": "repository-contracts",
+      "command": "npm run test:contracts"
     },
     {
       "name": "skill-pack",
@@ -249,7 +260,7 @@
       ],
       "specialised": true,
       "requires": {
-        "command": "java -version >/dev/null 2>&1 && python3.11 -c \"import ensurepip, venv\" >/dev/null 2>&1 && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://registry.npmjs.org/ && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://repo1.maven.org/maven2/ && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://pypi.org/simple/pip/",
+        "command": "java -version >/dev/null 2>&1 && sh scripts/verify-sdk.sh --check-python >/dev/null 2>&1 && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://registry.npmjs.org/ && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://repo1.maven.org/maven2/ && curl -sf -o /dev/null --retry 2 --retry-all-errors --max-time 15 https://pypi.org/simple/pip/",
         "hint": "run it locally where you run verify:pr (it needs Java for OpenAPI Generator, Python 3.11 and access to npm, Maven Central and PyPI); if this machine cannot, say so in the PR. A run on the verified commit can be cited with --external sdk=\"owner-machine: <host> <note> on <SHA>\""
       }
     },

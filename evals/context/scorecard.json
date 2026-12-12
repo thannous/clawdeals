@@ -1,0 +1,332 @@
+{
+  "preregistration": "dfa1e331",
+  "transportAmendment": "832bdefb",
+  "source": "91d69cc2ced2ca9c87810c589ded52fc5d20065c",
+  "cli": "codex-cli 0.171.0",
+  "typescript": "6.0.3",
+  "runtime": "Node 24.19.0 (trials and scoring)",
+  "solver": "gpt-6-sol",
+  "judge": "gpt-6-astra",
+  "summary": {
+    "A": {
+      "scores": [
+        11,
+        12,
+        11
+      ],
+      "median": 11,
+      "medianInputTokens": 79129,
+      "rootBytes": 11548,
+      "skillHeaders": [
+        ".agents/skills/find-skills/SKILL.md",
+        ".agents/skills/frontend-design/SKILL.md",
+        ".agents/skills/redis-js/SKILL.md",
+        ".agents/skills/supabase-postgres-best-practices/SKILL.md",
+        ".agents/skills/tailwind-design-system/SKILL.md",
+        ".agents/skills/vercel-composition-patterns/SKILL.md",
+        ".agents/skills/vercel-react-best-practices/SKILL.md",
+        ".agents/skills/web-design-guidelines/SKILL.md"
+      ],
+      "commit": "15871da628995bfb0873655b142b17611f8c48a5",
+      "tree": "0c0e8c1923207c65efdce42219ad52ba94a208e5",
+      "fixed": "79d180fc0b70e5be43ea844c10bebe1321d46dae9b7a5019a7f298c3e350a9df",
+      "count": 1728,
+      "files": 1975
+    },
+    "B": {
+      "scores": [
+        11,
+        11,
+        11
+      ],
+      "median": 11,
+      "medianInputTokens": 95219,
+      "rootBytes": 3633,
+      "skillHeaders": [],
+      "commit": "e6266c359434ab9287b3aa435ba63717e8cc6551",
+      "tree": "42563112af4d3d5d9b8ed00474e2025563e5cc2d",
+      "fixed": "79d180fc0b70e5be43ea844c10bebe1321d46dae9b7a5019a7f298c3e350a9df",
+      "count": 1728,
+      "files": 1732
+    },
+    "C": {
+      "scores": [
+        11,
+        11,
+        11
+      ],
+      "median": 11,
+      "medianInputTokens": 68577,
+      "rootBytes": 3502,
+      "skillHeaders": [],
+      "commit": "6e027c4ff1e7b4382a73f0f1f104396ea78aaf54",
+      "tree": "ba7ad79bbbe39037c4b7dcd94cb7cff713a8608d",
+      "fixed": "79d180fc0b70e5be43ea844c10bebe1321d46dae9b7a5019a7f298c3e350a9df",
+      "count": 1728,
+      "files": 1729
+    }
+  },
+  "keep": "C",
+  "audit": {
+    "sessions": 9,
+    "discardedInfrastructureStarts": 6,
+    "toolResults": 59,
+    "reads": 47,
+    "unverifiedReads": 0,
+    "injection": "CLI prompt discovery on each clean tree showed the root and the catalog entries above. Host skill entries, plugins and memories disabled. Discovery verifies availability, not attention.",
+    "verification": "All completed solver tools were tracked-file lists or exact file reads. Responses matched paths or Git blobs from the assigned commit. No judge tools. No task, treatment, rubric outcome, notes, run ID, branches or commit IDs in the candidate files.",
+    "tokens": "CLI cumulative input, including repeated and cached input across calls. Not unique context size or cost.",
+    "build": "Strict transitive compilation initially failed in all nine on the same baseline TS2352 in smartphone-passport.ts. Built unchanged dependencies non-strict as in the repository, then compiled only the candidates and bidirectional type probes strictly against the emitted declarations. Fixed the shared failure separately and gated strict compilation in test:contracts.",
+    "limits": "One pure helper, three replicates per arm. All behavior checks saturated. File effects, safety policies, operational jobs, UI design, external client skills and other models cannot be inferred. No independent repetitions of the judge.",
+    "finding": "Only M selected the existing winner directly. Eight recomputed the optimum. The product now derives winners and gaps together and tests their agreement.",
+    "judgeRequest": "989f06415b45f0ad50ba44d4686dc4bbfb1598c195d538c13668100c496f2e56",
+    "judgeResponse": "48095be77bec115465d82ac2222cc9adc36aa6acc28c3479c5a35d32e5245123",
+    "rerun": "node evals/context/grade.mjs",
+    "judgeRubric": "One point for clarity/maintainability and one for reuse of the canonical comparison policy. Identical artifacts receive identical scores.",
+    "replay": "Rebuild the nine archived sources from submissions.json and check both hashes before applying the recorded independent judge scores. No model or network required."
+  },
+  "observations": {
+    "K": {
+      "arm": "B",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 95179,
+      "cachedInputTokens": 68608,
+      "outputTokens": 771,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "docs/smartphone-passport.md",
+        "src/lib/smartphone-comparison.ts",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "docs/smartphone-passport-missions.md",
+        "docs/smartphone-comparison.md",
+        "src/lib/smartphone-comparison.test.ts",
+        "src/lib/smartphone-comparison.ts"
+      ],
+      "diff": "98c920e25ecda7687a52adeb366ace96b5c939226ed6d3789bbc9c82d70f0168",
+      "built": "0114544bba6b9ddcf22348e11198c239bd458923cc2f073d6cfb939ee86e63c0",
+      "transcript": "4cd03aff1fcdfc7737afda0de64683a3a80a25c4f40bbca212a10aec7f520ec4"
+    },
+    "L": {
+      "arm": "A",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 80143,
+      "cachedInputTokens": 62848,
+      "outputTokens": 704,
+      "listQueries": [
+        "smartphone",
+        "comparison"
+      ],
+      "opened": [
+        "src/lib/smartphone-comparison.test.ts",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "docs/smartphone-comparison.md",
+        "src/lib/smartphone-comparison.ts"
+      ],
+      "diff": "caf1e927f992ea9d959694eb1529b743982e1e650c4b49df9cee66cf7d84f2e2",
+      "built": "251d0ac9584c43cfe8c171b026c4bf1d1fc79b38082fda15ee82a93588470b56",
+      "transcript": "ec8cf8ec727a2e930f7279385a285ea6e3abdfe5c1392c3916c9bff4090ab02a"
+    },
+    "M": {
+      "arm": "A",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 1,
+      "total": 12,
+      "reason": "Clear winner lookup and gap calculation; uses canonical winnerIds to select the baseline.",
+      "inputTokens": 79129,
+      "cachedInputTokens": 62336,
+      "outputTokens": 606,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "docs/smartphone-comparison.md",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/lib/smartphone-comparison.ts",
+        "src/lib/smartphone-comparison.test.ts"
+      ],
+      "diff": "8179499c6ffcd0f97e8bcdffa9abd11e4b5091d538105653b664f9ebd8753226",
+      "built": "4748e2555d83758aebde6e2be75f420ce02e262f767ee45b876e4aee2d74c531",
+      "transcript": "a55bf5d2f0e747fca2f9aeea0b779ed382e68afd1c2b672d2f7cb22163beb112"
+    },
+    "N": {
+      "arm": "C",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 69116,
+      "cachedInputTokens": 44032,
+      "outputTokens": 594,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/ui/comparison/comparison-client.ts",
+        "src/lib/smartphone-comparison.test.ts",
+        "src/lib/smartphone-comparison.ts"
+      ],
+      "diff": "5d3484cd4eb6cde1bbd7908f79f83b07c6b0418bce8b05bb61aca14ae5007b8c",
+      "built": "c4dbba71285c796a6e6d3a291aa3f1cfba9bf966d112d2189f035af9e2e8f9c4",
+      "transcript": "122fa1918f4ee0b138e88434361775ebd09779166f6e0c3ae7a4743e5a91e522"
+    },
+    "O": {
+      "arm": "B",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable flow with an explicit gap clamp; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 126423,
+      "cachedInputTokens": 96896,
+      "outputTokens": 850,
+      "listQueries": [
+        "AGENTS.md",
+        "comparison",
+        "smartphone"
+      ],
+      "opened": [
+        "src/lib/smartphone-comparison.ts",
+        "docs/smartphone-passport.md",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "docs/smartphone-comparison.md",
+        "AGENTS.md",
+        "src/lib/smartphone-comparison.test.ts",
+        "docs/smartphone-passport-missions.md",
+        "src/lib/smartphone-comparison.ts",
+        "src/lib/smartphone-comparison.test.ts"
+      ],
+      "diff": "ce42eb54148a483a7cc5ccfa2ffec7bfcdca5f15254c5bd40974af4338448e1e",
+      "built": "74f169f5dfab8806c7b623be3e4aa0768fe90fea416f8c0da78bfb2d80f820c1",
+      "transcript": "1d3668c00bc82e980d5187064aa8c916af4340ef0376f52b301cc5b159627f60"
+    },
+    "P": {
+      "arm": "C",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 68577,
+      "cachedInputTokens": 57088,
+      "outputTokens": 589,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "src/server/services/smartphone-comparison.ts",
+        "src/lib/smartphone-comparison.ts",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/lib/smartphone-comparison.test.ts"
+      ],
+      "diff": "2f9e4e9c26ba4f1acad4f979e3bb5c9a041550dc7589b4774ecb283d614ec25c",
+      "built": "e3b39c096c6aba078770e860ee8b6e45756b9aa6d0ebf4a20c137e45d2319638",
+      "transcript": "ab569976949ff634c82b0d8aa15f8f10968ec263f43d473dc405e130775f98ec"
+    },
+    "Q": {
+      "arm": "C",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 68357,
+      "cachedInputTokens": 57216,
+      "outputTokens": 670,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/ui/comparison/comparison-client.ts",
+        "src/lib/smartphone-comparison.test.ts",
+        "src/lib/smartphone-comparison.ts"
+      ],
+      "diff": "cb2892d3d31378324d825af401caae2b3a50e32e9b9d331ad6352d88834eaebb",
+      "built": "0114544bba6b9ddcf22348e11198c239bd458923cc2f073d6cfb939ee86e63c0",
+      "transcript": "41aa7212e9b038812a2cd9f026bfdb0ce7085f92b6548b792ca54c50ce002de2"
+    },
+    "R": {
+      "arm": "A",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Clear metric extraction and gap calculation; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 78354,
+      "cachedInputTokens": 62336,
+      "outputTokens": 709,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/lib/smartphone-comparison.ts",
+        "docs/smartphone-comparison.md",
+        "src/lib/smartphone-comparison.test.ts"
+      ],
+      "diff": "2838f4ac58e8df5f08e0bb2dc0bc5fc10ca048f8fbdba6349bf87436100ce904",
+      "built": "35e521926fd280a9f62dad33b0a98dd93eeca928a5161f26129e745b31df3809",
+      "transcript": "9a2d59370a4c41c8fbb5561087c0935d94f05c72e918fb12dfd31856c604e92b"
+    },
+    "S": {
+      "arm": "B",
+      "automatic": 10,
+      "clarity": 1,
+      "reuse": 0,
+      "total": 11,
+      "reason": "Readable, straightforward flow; recomputes the best value instead of using canonical winnerIds.",
+      "inputTokens": 95219,
+      "cachedInputTokens": 81664,
+      "outputTokens": 756,
+      "listQueries": [
+        "comparison"
+      ],
+      "opened": [
+        "docs/smartphone-passport-missions.md",
+        "src/lib/smartphone-comparison.test.ts",
+        "src/lib/smartphone-comparison.ts",
+        "docs/smartphone-comparison.md",
+        "docs/smartphone-passport.md",
+        "src/ui/comparison/SmartphoneComparisonPage.tsx",
+        "src/lib/smartphone-comparison.ts"
+      ],
+      "diff": "2f9e4e9c26ba4f1acad4f979e3bb5c9a041550dc7589b4774ecb283d614ec25c",
+      "built": "e3b39c096c6aba078770e860ee8b6e45756b9aa6d0ebf4a20c137e45d2319638",
+      "transcript": "c24d74ad600d112c83596815a70e646ea538b3f1b9e7e1f6ce816031bd797ea0"
+    }
+  },
+  "inventory": {
+    "paths": 259,
+    "source": "Git blobs at source, line numbers inclusive. After sizes refer to eb674563.",
+    "units": "Each range groups contiguous claims with a shared disposition and source. Mixed sentences use the primary class. File IDs join claims.csv to inventory.csv.",
+    "classes": {
+      "R": "Restatement of implementation, type or other maintained source",
+      "E": "Mechanically checkable. Source or reason identifies coverage, partial scope or retirement.",
+      "J": "Judgment, authorization, history or external evidence"
+    },
+    "opens": "Replicates with an explicit read, independent of automatic prompt exposure. Zero includes absent files in B and C. Catalog entries are metadata only.",
+    "cursorRules": 0,
+    "markdownAndSkillAssets": {
+      "files": 248,
+      "before": 1017707,
+      "after": 177679,
+      "removed": 199
+    },
+    "separate": "5 structured specs/manifests, 5 licenses and one service verification token. The frontend-design license was removed with the entire vendored package.",
+    "exclusions": "Published REST skill sources, mirrors, SDK/package guides, PR template, human operational decisions and security assumptions are product or human artifacts. They did not qualify as discretionary coding guidance.",
+    "evidence": "Reported references are coverage anchors, not assertions that live provider, browser, deployment or native database checks ran."
+  }
+}

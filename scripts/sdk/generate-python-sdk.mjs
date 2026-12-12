@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 function run(cmd, args, opts = {}) {
   const res = spawnSync(cmd, args, { stdio: "inherit", ...opts });
+  if (res.error) throw res.error;
   if (res.status !== 0) {
     throw new Error(`Command failed: ${cmd} ${args.join(" ")}`);
   }
@@ -13,7 +14,7 @@ function run(cmd, args, opts = {}) {
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "..", "..");
 const prepareScript = path.join(repoRoot, "scripts", "sdk", "prepare-openapi-for-sdks.mjs");
-const specPath = spawnSync("node", [prepareScript], { encoding: "utf8" });
+const specPath = spawnSync(process.execPath, [prepareScript], { encoding: "utf8" });
 if (specPath.status !== 0) process.exit(specPath.status ?? 1);
 
 const spec = specPath.stdout.trim();
@@ -25,8 +26,10 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const generatorCliVersion = "2.28.2";
 
-run("npx", [
-  "-y",
+// Run npm's JS entrypoint directly. Windows cannot spawn the npx.cmd shim.
+const npm = process.env.npm_execpath;
+run(npm ? process.execPath : "npx", [
+  ...(npm ? [npm, "exec", "--yes", "--"] : ["--yes"]),
   `@openapitools/openapi-generator-cli@${generatorCliVersion}`,
   "generate",
   "-g",

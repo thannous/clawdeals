@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveComparison, parseComparisonIds, type ComparisonItem } from "./smartphone-comparison";
+import { comparisonGaps, deriveComparison, parseComparisonIds, type ComparisonItem } from "./smartphone-comparison";
 import { SMARTPHONE_CHECK_IDS, type SmartphonePassport } from "./smartphone-passport";
 
 const IDS = ["abcdef12-abcd-4abc-8abc-abcdef123456", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333"];
@@ -93,6 +93,39 @@ describe("declared smartphone metric comparison", () => {
   it("requires two distinct phones for comparison", () => {
     expect(deriveComparison([item(0, 10000)], "budget").status).toBe("needs_selection");
     expect(deriveComparison([item(0, 10000), item(0, 10000)], "budget").status).toBe("needs_selection");
+  });
+});
+
+describe("gaps from the winning smartphone metric", () => {
+  it.each([
+    ["budget", [0, 3400, 0]],
+    ["battery", [100, 0, 21]],
+    ["condition", [2, 0, 0]]
+  ] as const)("preserves selection order and gives every %s winner zero distance", (priority, distances) => {
+    const items = [item(2, 25000, 0), item(0, 28400, 100), item(1, 25000, 79)];
+    for (const check of items[0].passport!.checks.slice(1, 3)) {
+      check.answer = "issue";
+      check.notes = "Cracked";
+    }
+    const ranking = deriveComparison(items, priority);
+    const result = comparisonGaps(items, priority);
+    expect(result).toEqual({
+      status: priority === "battery" ? "ranked" : "tie",
+      gaps: items.map(({ listing_id }, index) => ({ listing_id, gap: distances[index] }))
+    });
+    expect(result.status).toBe(ranking.status);
+    expect(result.gaps.filter(({ gap }) => gap === 0).map(({ listing_id }) => listing_id)).toEqual(ranking.winnerIds);
+  });
+
+  it.each(["budget", "battery", "condition"] as const)("withholds %s gaps for every blocked selection", (priority) => {
+    const items = [item(0, 10000), item(1, 20000)];
+    expect(comparisonGaps([items[0]], priority)).toEqual({ status: "needs_selection", gaps: [] });
+    items[1].listing!.price.currency = "GBP";
+    expect(comparisonGaps(items, priority)).toEqual({ status: "different_currencies", gaps: [] });
+    items[1].listing!.price.currency = "";
+    expect(comparisonGaps(items, priority)).toEqual({ status: "incomplete", gaps: [] });
+    items[1].availability = "unavailable";
+    expect(comparisonGaps(items, priority)).toEqual({ status: "unavailable", gaps: [] });
   });
 });
 

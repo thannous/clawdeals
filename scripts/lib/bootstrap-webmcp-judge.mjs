@@ -378,13 +378,27 @@ export function validateStableJudgeResets(first, second) {
 }
 
 export function createSecretFileStore(fsImpl = fs) {
-  return {
+  async function enforcePrivateMode(handle) {
+    await handle.chmod(0o600);
+    if (((await handle.stat()).mode & 0o777) !== 0o600) {
+      throw new Error("Cannot enforce mode 0600 for the sandbox secrets file");
+    }
+  }
+
+  const store = {
     async reserve(filePath) {
-      return fsImpl.open(filePath, "wx", 0o600);
+      const handle = await fsImpl.open(filePath, "wx", 0o600);
+      try {
+        await enforcePrivateMode(handle);
+        return handle;
+      } catch (error) {
+        await store.cleanup(handle, filePath);
+        throw error;
+      }
     },
     async commit(handle, content) {
+      await enforcePrivateMode(handle);
       await handle.writeFile(content, { encoding: "utf8" });
-      await handle.chmod(0o600);
       await handle.sync();
       await handle.close();
     },
@@ -401,6 +415,7 @@ export function createSecretFileStore(fsImpl = fs) {
       }
     }
   };
+  return store;
 }
 
 function buildSecretsFile({ config, buyerApiKey, sellerApiKey, sellerAgentId, sellerOwnerId }) {

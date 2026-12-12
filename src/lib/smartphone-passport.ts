@@ -39,7 +39,9 @@ export function emptySmartphonePassportInput(): SmartphonePassportInput {
     expected_revision: 0,
     model: "",
     battery_health_percent: null,
-    checks: Object.fromEntries(SMARTPHONE_CHECK_IDS.map((id) => [id, { answer: "unknown", notes: "", photo_ids: [] }])) as SmartphonePassportInput["checks"]
+    checks: Object.fromEntries<SmartphoneCheckInput>(
+      SMARTPHONE_CHECK_IDS.map((id) => [id, { answer: "unknown", notes: "", photo_ids: [] }])
+    ) as SmartphonePassportInput["checks"]
   };
 }
 

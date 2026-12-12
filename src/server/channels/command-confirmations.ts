@@ -45,7 +45,7 @@ export async function createConfirmation({
 export async function getConfirmation({ channelIdentityId, action, targetId }: any) {
   const key = buildConfirmationKey({ channelIdentityId, action, targetId });
   const redis = getRedis();
-  const raw = await redis.get(key);
+  const raw = await redis.get<string | object>(key);
   if (!raw) return null;
   if (typeof raw === "object") return raw;
   try {

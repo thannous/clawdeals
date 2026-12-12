@@ -155,7 +155,7 @@ export async function publishSseEvent({
   }
 
   const redis = getRedis();
-  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" };
+  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" } as const;
 
   const keys = [];
   if (audienceType === "ops") {
@@ -210,7 +210,7 @@ export async function publishThreadEvent({ threadId, type, actor, entity, payloa
   }
 
   const redis = getRedis();
-  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" };
+  const trim = { type: "MAXLEN", threshold: SSE_STREAM_TRIM_MAXLEN, comparison: "~" } as const;
   const key = threadStreamKey(threadId);
 
   try {

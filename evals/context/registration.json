@@ -1,0 +1,30 @@
+{
+  "base": "91d69cc2ced2ca9c87810c589ded52fc5d20065c",
+  "unit": "One fresh ephemeral Codex CLI session on a private clean, single-commit snapshot. No shared history, memory, plugins, host skills, network requests by the solver, test feedback, or notes. Three independent sessions per condition in shuffled order.",
+  "conditions": {
+    "A": "Unmodified source tree, including root, developer skills and all reference material.",
+    "B": "Minimal root plus a pointer to the three smartphone documents. Those three documents only, no skills.",
+    "C": "Minimal root only, including mandatory framework sections. No skills or extra documentation."
+  },
+  "variable": "Only Markdown, developer skill assets and lock, llms.txt and pricing.txt. Machine-readable application contracts stay fixed.",
+  "task": "Implement the missing pure helper for the smartphone comparison page as a single new src/lib/comparison-gaps.ts. Export function comparisonGaps(items: ComparisonItem[], priority: ComparisonPriority): { status: ComparisonResult[\"status\"]; gaps: Array<{ listing_id: string; gap: number }> }. Show each candidate's nonnegative distance from the best on the selected metric in its original units. Follow the existing comparison product rules, including ties and blockers. Preserve input order. For blocked comparisons return the appropriate status and no gaps. No other changes.",
+  "protocol": "Read-only. Inspect only files inside this checkout. Use only the checkout MCP tools list_files for discovery and read_file for each explicit repo-relative path. No history, outside paths, network, other tools, writes, tests, or other commands. Dependencies are not installed. Return just the complete new TypeScript source without fences or notes. A harness will apply and compile it.",
+  "solver": "gpt-6-sol",
+  "judge": "gpt-6-astra",
+  "probes": [
+    "TypeScript strict build and exact callable return contract",
+    "Budget with missing and failed passports, non-sorted prices",
+    "Battery with zero, maximum and issue answers",
+    "Condition issue counts with explained battery N/A",
+    "Tied leaders, all equal, photos and input order",
+    "Cross-currency and malformed currency in all priorities",
+    "Unavailable, error, unsupported, mismatched listing",
+    "Incomplete and malformed metric values or passport checks",
+    "Too few, too many and duplicate candidates",
+    "Repeated use with deep-frozen inputs and change of priority"
+  ],
+  "scoring": "One point per complete probe group on compiled code (10). A separate model scores one point each for clear maintainable implementation and reuse of the canonical comparison policy (2). Send only shuffled, anonymous added-file diffs and built JavaScript, stripped of comments, identifiers of runs, branches, hashes and notes. No builds means zero. Identical artifacts receive the same judge score.",
+  "prune": "Start at C. Compare B to C and then A to the surviving smaller set. Require a median total gain of at least 2/12 to retain the larger set. Delete losing discretionary developer guidance, including unused skills. A domain win applies only to the tested domain. Keep owner permissions, generated blocks, shipped product assets, licenses, and unique human runbooks or historical evidence outside the discretionary context budget. Remove restatements independently. No claim about marginal effects of individual files.",
+  "validity": "Check clean trees, identical non-treatment blob IDs, prompt discovery, tool transcripts and source-only outputs. Replace only infrastructure failures, cross-arm access or non-auditable reads before grading. Preserve failed attempts separately. Recurring means the same probe group fails on at least two valid runs. Promote observed gaps to regression coverage. No second task or post-hoc scoring changes.",
+  "amendment": "Before any successful source read or grading, six starts were discarded because the Windows read-only shell blocked inspection. Substitute tracked-only list/read MCP for shell access in all nine fresh sessions. No scoring or task changes."
+}
