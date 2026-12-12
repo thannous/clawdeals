@@ -4,7 +4,7 @@ const transport = vi.hoisted(() => ({ supabase: vi.fn(), put: vi.fn(), del: vi.f
 vi.mock("../db/supabase", () => ({ getSupabaseServiceClient: transport.supabase }));
 vi.mock("@vercel/blob", () => ({ put: transport.put, del: transport.del, get: transport.get, head: transport.head, issueSignedToken: transport.issue, presignUrl: transport.presign }));
 import { deleteListingPhoto, uploadListingPhoto } from "../services/listing-media-storage";
-import { assertEvidenceStoragePolicy, createEvidenceUploadUrl, deleteEvidenceObject, downloadEvidenceObjectBytes, getEvidenceObjectInfo, getEvidenceWriteBucket, putPrivateEvidenceObject } from "./evidence-storage";
+import { assertEvidenceStoragePolicy, createEvidenceReadUrl, createEvidenceUploadUrl, deleteEvidenceObject, downloadEvidenceObjectBytes, getEvidenceObjectInfo, getEvidenceWriteBucket, putPrivateEvidenceObject } from "./evidence-storage";
 
 const POLICY = { allowedContentTypes: ["image/png"], maximumSizeInBytes: 100 };
 const SOURCE_URL = "https://gztfmpuqtpvncdcuhqxy.supabase.co/storage/v1/object/public/photos/fixture.jpg";
@@ -46,6 +46,7 @@ describe("live Neon legacy locator refusal, independent of rehearsal", () => {
     for (const [bucket, key] of [["evidence", "disputes/fixture/object"], ["vercel-blob-private", SOURCE_URL]]) {
       for (const call of [
         () => getEvidenceObjectInfo(bucket, key),
+        () => createEvidenceReadUrl(bucket, key),
         () => downloadEvidenceObjectBytes(bucket, key),
         () => deleteEvidenceObject(bucket, key),
         () => putPrivateEvidenceObject(bucket, key, Buffer.from("fixture"), "image/png"),
@@ -58,6 +59,9 @@ describe("live Neon legacy locator refusal, independent of rehearsal", () => {
   it("still uses explicit Blob locators and private Blob pathname keys on Neon", async () => {
     transport.del.mockResolvedValue(undefined);
     transport.put.mockResolvedValue({});
+    transport.issue.mockResolvedValue({});
+    transport.presign.mockResolvedValue({ presignedUrl: "https://storage.test/private-read" });
+    await expect(createEvidenceReadUrl("vercel-blob-private", "disputes/fixture/object")).resolves.toBe("https://storage.test/private-read");
     const storageKey = "https://store.public.blob.vercel-storage.com/listings/fixture/photo.jpg";
     await deleteListingPhoto({ storageKey });
     await putPrivateEvidenceObject("vercel-blob-private", "smartphone-passports/fixture/photo.jpg", Buffer.from("fixture"), "image/jpeg");

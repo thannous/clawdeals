@@ -139,6 +139,7 @@ export async function createEvidenceReadUrl(bucket: string, key: string, expires
   if (!Number.isSafeInteger(expiresInSeconds) || expiresInSeconds <= 0) {
     throw buildStorageError("Invalid evidence URL expiry", "VALIDATION_ERROR", 400);
   }
+  assertEvidenceLocatorAvailable(bucket, key);
 
   if (bucket === VERCEL_BLOB_EVIDENCE_BUCKET) {
     const validUntil = Date.now() + expiresInSeconds * 1000;
