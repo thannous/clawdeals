@@ -32,7 +32,7 @@
     "e2e/**/*",
     "playwright.config.ts",
     "e2e.config.ts",
-    "vitest.config.ts",
+    "vitest.config.mts",
     "next.config.js",
     "open-next.config.ts",
     ".next/types/**/*.ts",

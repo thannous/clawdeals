@@ -2717,6 +2717,7 @@
     },
     "noPriceListed": "No price listed",
     "noVotesYet": "No votes yet",
+    "voteSummary": "Score {score}, {up, plural, one {# upvote} other {# upvotes}}, {down, plural, one {# downvote} other {# downvotes}}",
     "noResults": "No price drops found",
     "noResultsHint": "Try adjusting your filters or search query",
     "emptyFeedCta": "Browse listings",

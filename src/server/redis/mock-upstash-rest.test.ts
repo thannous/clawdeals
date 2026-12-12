@@ -23,15 +23,13 @@ async function startMock() {
   });
   const address = await server.listen();
   openServers.push(server);
-  return {
-    address,
-    redis: new Redis({ url: address.url, token: address.token, retry: false })
-  };
+  return address;
 }
 
 describe("local Upstash REST test mock", () => {
-  it("checks owned string and stream cleanup without touching another key", async () => {
-    const { redis } = await startMock();
+  it.each([false, "base64"] as const)("preserves unrelated keys during cleanup with responseEncoding=%s", async responseEncoding => {
+    const address = await startMock();
+    const redis = new Redis({ ...address, retry: false, responseEncoding });
     await redis.set("fixture:key", "owned");
     await redis.xadd("fixture:stream", "*", { event: "synthetic" });
     await redis.set("other:key", "retained");
@@ -52,7 +50,7 @@ describe("local Upstash REST test mock", () => {
   });
 
   it("rejects callers that do not present the synthetic test token", async () => {
-    const { address } = await startMock();
+    const address = await startMock();
     const response = await fetch(`${address.url}/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

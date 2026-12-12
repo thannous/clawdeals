@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image, { type ImageLoaderProps } from "next/image";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
+import { useBrowsePrice } from "./useBrowsePrice";
 import {
   ShieldCheck,
   Package,
@@ -22,19 +23,6 @@ const POLICY_FIT_CLASSES = {
   warn: "text-warning border-warning/60 bg-warning/10",
   reject: "text-error border-error/60 bg-error/10",
 } as const;
-
-function formatPrice(amount: number, currency: string, locale: string): string {
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
-  } catch {
-    return String(amount);
-  }
-}
 
 /** Short, localized "listed … ago" label, e.g. "69d ago" or "il y a 69 j". */
 function timeAgo(dateStr: string, locale: string): string {
@@ -94,6 +82,7 @@ function ListingCard({
   policyFit?: ListingPolicyFit | null;
 }) {
   const t = useTranslations("browse");
+  const formatPrice = useBrowsePrice();
   const webMcpT = useTranslations("webmcp");
   const { locale } = useRouter();
   const coverImageSrc = resolveCoverImageSrc(listing?.cover_image);
@@ -213,7 +202,7 @@ function ListingCard({
           {/* Footer: price + affordance (the whole card is the link) */}
           <div className="mt-auto pt-3 border-t border-dashed border-border flex items-center justify-between gap-3">
             <span className="text-xl font-mono font-bold text-primary">
-              {formatPrice(listing.price.amount, listing.price.currency, intlLocaleFor(locale))}
+              {formatPrice(listing.price.amount, listing.price.currency)}
             </span>
             <span aria-hidden="true" className="text-xs font-mono font-bold uppercase text-muted group-hover:text-primary transition-colors">
               {t("viewListing")} →

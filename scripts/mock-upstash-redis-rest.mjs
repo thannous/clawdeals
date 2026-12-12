@@ -256,9 +256,10 @@ export function createMockUpstashRedisServer({
     throw new Error(`unsupported Redis command in test mock: ${name}`);
   }
 
-  function commandResponse(command) {
+  function commandResponse(command, useBase64) {
     try {
-      return { result: encodeResult(execute(command)) };
+      const result = execute(command);
+      return { result: useBase64 ? encodeResult(result) : result };
     } catch (error) {
       return { error: error instanceof Error ? error.message : String(error) };
     }
@@ -283,9 +284,11 @@ export function createMockUpstashRedisServer({
 
     try {
       const body = await readJsonBody(request);
+      // Upstash now defaults to JSON. Older clients explicitly request base64.
+      const useBase64 = request.headers["upstash-encoding"] === "base64";
       const result = request.url === "/pipeline" || request.url === "/multi-exec"
-        ? body.map(commandResponse)
-        : commandResponse(body);
+        ? body.map(command => commandResponse(command, useBase64))
+        : commandResponse(body, useBase64);
       response.writeHead(200, {
         "Content-Type": "application/json",
         "upstash-sync-token": "clawdeals-e2e"

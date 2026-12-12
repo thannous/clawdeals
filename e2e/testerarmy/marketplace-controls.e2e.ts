@@ -73,6 +73,9 @@ test("a buyer recovers a failed price-alert request without keeping stale cards"
   await expect(screen.getByText("GPU RTX 5090 Flash Sale")).toBeVisible();
   await expect(screen.getByTestId("browse-deals-error")).toHaveCount(0);
   await expect(screen.getByTestId("browse-deals-grid").getByRole("link", /GPU RTX 5090 Flash Sale/)).toHaveCount(1);
+  const votes = screen.getByTestId("deal-votes");
+  await expect(votes).toHaveAccessibleName("Score +10, 12 upvotes, 2 downvotes");
+  await expect(screen.getByText("$89,900.00")).toBeVisible();
   await app.screenshot("price-alert-error-recovered");
 });
 

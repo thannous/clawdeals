@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 export const sha256 = (bytes) =>
@@ -9,17 +9,17 @@ export function reportLayout(runner) {
   if (runner?.name === "e2e" && /^0\.18\.\d+$/.test(runner.version))
     return { artifactsDirectory: "artifacts", traceFormat: "zip" };
   // Qualified against real reports only; 0.22 and 0.24 were never pinned here.
-  if (runner?.name === "e2e" && /^0\.(?:21|23|25)\.\d+$/.test(runner.version))
+  if (runner?.name === "e2e" && /^0\.(?:21|23|25|26)\.\d+$/.test(runner.version))
     return { artifactsDirectory: "results", traceFormat: "markdown" };
   throw new Error("Unsupported TesterArmy evidence layout.");
 }
 export function safeFile(root, path) {
   const absolute = resolve(root, path);
   const rel = relative(root, absolute);
-  if (!rel || rel.startsWith("../") || /[\r\n]/.test(rel))
+  if (!rel || isAbsolute(rel) || rel === ".." || rel.startsWith(".." + sep) || /[\r\n]/.test(rel))
     throw new Error("Evidence path leaves the owned root.");
   let current = root;
-  for (const piece of rel.split("/")) {
+  for (const piece of rel.split(sep)) {
     current = join(current, piece);
     if (lstatSync(current).isSymbolicLink())
       throw new Error("Evidence symlinks are refused.");
@@ -31,7 +31,7 @@ export function safeFile(root, path) {
 export function listFiles(root, directory) {
   return readdirSync(join(root, directory), { withFileTypes: true })
     .flatMap((entry) => {
-      const path = join(directory, entry.name);
+      const path = posix.join(directory, entry.name);
       if (entry.isSymbolicLink())
         throw new Error("Evidence symlinks are refused.");
       if (
@@ -205,7 +205,7 @@ export function inspectReport(
         );
         if (matches.length !== 1)
           throw new Error("Required trace page is missing or ambiguous.");
-        const path = join(
+        const path = posix.join(
           directory,
           evidenceLayout.artifactsDirectory,
           matches[0],
@@ -259,10 +259,11 @@ export function inspectReport(
           if (
             typeof artifact.path !== "string" ||
             isAbsolute(artifact.path) ||
+            artifact.path.includes("\\") ||
             artifact.path.split("/").includes("..")
           )
             throw new Error("Artifact path is not local to the run.");
-          const path = join(
+          const path = posix.join(
             directory,
             evidenceLayout.artifactsDirectory,
             artifact.path,

@@ -27,6 +27,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); rmSync(directory, {
 
 function transport(options: { cap?: boolean; wrongRedis?: boolean } = {}) {
   const publications: unknown[] = [];
+  const users = new Map<string, { id: string; email: string }>();
   const agents = new Map<string, { owner_id: string }>();
   const prefixes = new Map<string, string>();
   const cached = new Map<string, unknown>();
@@ -47,9 +48,16 @@ function transport(options: { cap?: boolean; wrongRedis?: boolean } = {}) {
       return Response.json({ data: { agent_id: agentId, owner_id: ownerId } });
     }
     if (url.pathname.startsWith("/auth/v1/admin/users")) {
-      if (method === "POST") return Response.json({ id: randomUUID(), email: "synthetic@example.test" });
-      if (method === "GET") return Response.json({ code: "user_not_found" }, { status: 404 });
-      return Response.json({ id: url.pathname.split("/").pop() });
+      if (method === "POST") {
+        const user = { id: randomUUID(), email: "synthetic@example.test" };
+        users.set(user.id, user);
+        return Response.json(user);
+      }
+      // The SDK reads the user before deletion. Only subsequent reads should be 404.
+      const user = users.get(url.pathname.split("/").pop()!);
+      if (!user) return Response.json({ code: "user_not_found" }, { status: 404 });
+      if (method === "DELETE") users.delete(user.id);
+      return Response.json(user);
     }
     const table = url.pathname.split("/").pop()!;
     if (method === "HEAD") return new Response(null, { headers: { "content-range": "*/0" } });

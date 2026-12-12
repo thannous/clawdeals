@@ -81,7 +81,7 @@ Continue the current user request without reporting immediately. Routine debuggi
 
 Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
 
-Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
 
@@ -93,3 +93,11 @@ agentFeedback is on. Never click Send on thanh's behalf. On the box, list review
 - Use `npm run test:testerarmy`, `npm run test:testerarmy:list` for discovery and `npm run testerarmy:mcp` for live exploration. Use one goal per `agent.act()` and exact assertions for critical outcomes, without model calls for exact steps. Compatible upgrades are allowed with relevant checks.
 - Existing Playwright suites retain their runner. SDK/MCP/CLI changes should use real client/server or CLI journeys and preserve uncovered contract checks. Update obsolete assertions with the reason and a meaningful counterexample; do not require every historical replay.
 - Keep private formative feedback and credentials out of exports; use only authorized providers and budgets. ClawDeals has no native target; native host tooling is covered in `docs/testerarmy-e2e.md#agent-device-routing`.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

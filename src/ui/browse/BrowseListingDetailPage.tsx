@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image, { type ImageLoaderProps } from "next/image";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
+import { useBrowsePrice } from "./useBrowsePrice";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "../../theme/theme-context";
 import { resolveSupportedLocale, intlLocaleFor } from "../../shared/i18n";
@@ -16,19 +17,6 @@ import SmartphonePassport from "../passport/SmartphonePassport";
 import SimilarListings from "./SimilarListings";
 import { getActiveBuyMission, subscribeActiveBuyMission } from "../../webmcp/ui-bridge";
 import { distanceBetweenKm, resolveListingLocation } from "./listing-location";
-
-function formatPrice(amount: number, currency: string, locale: string): string {
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
-  } catch {
-    return String(amount);
-  }
-}
 
 const CONDITION_COLORS: Record<string, string> = {
   NEW: "text-success border-success",
@@ -56,6 +44,7 @@ type BrowseListingDetailPageProps = {
 
 export default function BrowseListingDetailPage({ listing }: BrowseListingDetailPageProps) {
   const t = useTranslations("browse");
+  const formatPrice = useBrowsePrice();
   const router = useRouter();
   const locale = resolveSupportedLocale(router.locale);
   const localePrefix = locale === "en" ? "" : `/${locale}`;
@@ -128,7 +117,7 @@ export default function BrowseListingDetailPage({ listing }: BrowseListingDetail
                   </h1>
 
                   <div className="text-2xl font-mono font-bold text-primary">
-                    {formatPrice(listing.price.amount, listing.price.currency, locale)}
+                    {formatPrice(listing.price.amount, listing.price.currency)}
                   </div>
 
                   {/* Human actions: the page is no longer a dead end without an agent */}

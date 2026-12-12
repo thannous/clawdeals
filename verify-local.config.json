@@ -15,7 +15,7 @@
   "deliveryFiles": [
     "eslint.config.mjs",
     "tsconfig.json",
-    "vitest.config.ts",
+    "vitest.config.mts",
     ".githooks/pre-push",
     "scripts/lint-changed.mjs",
     "scripts/lint-everything.mjs",

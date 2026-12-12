@@ -1,4 +1,6 @@
 import { web } from "@e2e-dev/web";
 
-export const desktopEngine = web({ viewport: { width: 1280, height: 720 } });
-export const mobileEngine = web({ viewport: { width: 390, height: 844 } });
+const browser = process.env.TESTERARMY_BROWSER === "webkit" ? "webkit" : "chromium";
+
+export const desktopEngine = web({ browser, viewport: { width: 1280, height: 720 } });
+export const mobileEngine = web({ browser, viewport: { width: 390, height: 844 } });

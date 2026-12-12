@@ -43,10 +43,12 @@ export function generatePhoneOtp() {
 }
 
 export async function hashToken(token) {
+  if (bcrypt.truncates(token)) throw new RangeError("Verification token exceeds the bcrypt limit");
   return bcrypt.hash(token, BCRYPT_ROUNDS);
 }
 
 export async function verifyTokenHash(token, hash) {
+  if (typeof token !== "string" || bcrypt.truncates(token)) return false;
   return bcrypt.compare(token, hash);
 }
 

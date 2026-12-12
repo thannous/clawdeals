@@ -6,11 +6,11 @@ and read `node_modules/e2e/skills/e2e/SKILL.md` plus the relevant topic before
 changing the tests or SDK calls. Current functional requirements and
 [AGENTS.md](../AGENTS.md) govern expectations and proportional verification.
 
-The pinned runner is `e2e` 0.25.0 (with its `@e2e-dev/core` 0.25.0) and
-`@e2e-dev/web` 0.17.0. The web engine pins `playwright-core` 1.65.1, so the
+The pinned runner is `e2e` 0.26.1 (with its `@e2e-dev/core` 0.26.1) and
+`@e2e-dev/web` 0.17.2. The web engine pins `playwright-core` 1.65.1, so the
 retained Playwright suites stay on `@playwright/test` 1.65.1 and the Chromium
 installation below serves both.
-Upgrade the three together: a newer `@playwright/test` alone installs a second
+Upgrade these packages together. A newer `@playwright/test` alone installs a second
 `playwright-core` and a second browser build. A new runner version also needs
 its report layout qualified in `e2e/testerarmy/manifest.mjs` against a real run.
 Use the repository's Node 24 runtime; native device tooling is not needed
@@ -31,6 +31,12 @@ npx playwright install chromium
 npm run test:testerarmy:list
 npm run test:testerarmy
 ```
+
+The desktop and mobile targets use Chromium by default. Set
+`TESTERARMY_BROWSER=webkit` to exercise both viewports in WebKit. Production
+public and commerce production runs keep their separate Chromium engines.
+On Windows, run `node e2e/testerarmy/run.mjs run` from PowerShell to avoid
+the POSIX variable assignment in the npm script.
 
 The runner starts `next dev --webpack` at `http://localhost:4318`, waits for
 readiness and closes it afterward. Set `E2E_DEV_PORT` for another port, or
