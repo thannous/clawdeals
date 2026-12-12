@@ -162,7 +162,7 @@ class NeonQuery implements PromiseLike<Result> {
       const order = this.orders.length ? ` ORDER BY ${this.orders.map((entry) => `${column(entry.column, true)} ${entry.ascending === false ? "DESC" : "ASC"}${entry.nullsFirst === undefined ? "" : entry.nullsFirst ? " NULLS FIRST" : " NULLS LAST"}`).join(",")}` : "";
       const pagination = `${this.take === undefined ? "" : ` LIMIT ${bind(this.take)}`}${this.skip ? ` OFFSET ${bind(this.skip)}` : ""}`;
       const table = `public.${ident(this.table)}`;
-      let prefix = "", source: string, scalarSet = false;
+      let prefix = "", source: string, scalarSet = false, singularComposite = false;
       if (this.operation === "rpc") {
         const args = Object.fromEntries(Object.entries(this.rpcArgs || {}).filter(([, value]) => value !== undefined));
         const signatures = await this.execute(`SELECT p.pronargs,p.pronargdefaults,p.proargnames,p.proretset,
@@ -187,8 +187,16 @@ class NeonQuery implements PromiseLike<Result> {
           await this.afterCommit?.();
           return { data: this.head ? null : rows[0]?.data ?? null, error: null, count: null, status: 200, statusText: "OK" };
         }
-        scalarSet = !signature.composite;
-        source = `SELECT t.* FROM ${call} AS t${scalarSet ? "(value)" : ""}${where}`;
+        singularComposite = !signature.proretset;
+        if (singularComposite) {
+          // Expanding a composite in FROM loses the distinction between SQL
+          // NULL and an all-null row. Evaluate a writing RPC once before (row).*.
+          prefix = `rpc_result AS MATERIALIZED (SELECT ${call} AS result),`;
+          source = `SELECT t.* FROM (SELECT (result).* FROM rpc_result WHERE result IS DISTINCT FROM NULL) AS t${where}`;
+        } else {
+          scalarSet = !signature.composite;
+          source = `SELECT t.* FROM ${call} AS t${scalarSet ? "(value)" : ""}${where}`;
+        }
       } else if (this.operation === "select") {
         source = `SELECT t.*${[...relations.entries()].map(([alias, relation]) => `,CASE WHEN ${relation.alias} IS NULL THEN NULL ELSE jsonb_build_object(${relation.fields}) END AS ${ident(alias)}`).join("")} FROM ${table} AS t ${[...relations.values()].map((relation) => relation.join).join(" ")}${where}`;
       } else {
@@ -231,7 +239,7 @@ class NeonQuery implements PromiseLike<Result> {
       if (this.operation !== "select") await this.afterCommit?.();
       const raw = rows[0]?.data ?? [];
       const data = scalarSet ? raw.map((row: any) => row.value) : raw;
-      return { data: omit ? null : this.cardinality ? data[0] ?? null : data, error: null, count: this.countMode ? Number(rows[0]?.count || 0) : null, status: 200, statusText: "OK" };
+      return { data: omit ? null : (this.cardinality || singularComposite) ? data[0] ?? null : data, error: null, count: this.countMode ? Number(rows[0]?.count || 0) : null, status: 200, statusText: "OK" };
     } catch (error: any) {
       const cardinality = error?.code === "22P02" && String(error?.message).includes("__clawdeals_cardinality_");
       // Composite-field lookup emits different wording from a plain missing

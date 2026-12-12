@@ -47,7 +47,9 @@ and post-response consumer completion before enabling automatic dispatch.
 ## Existing Worker scheduling
 
 Opt-in `CLAWDEALS_CRON_PROFILE=neon-hourly` combines Worker database-backed tasks
-at minute 2 of each hour. Six-hour expiration joins at 00/06/12/18 UTC; daily
+at minute 2 of each hour, including expired inspection releases and payout
+retries. Both profiles use the same job list. Six-hour expiration joins at
+00/06/12/18 UTC. Daily
 retention/digest jobs join at 02:02 UTC. Other existing Worker triggers do no database
 work in this profile. The existing Vercel 03:00 UTC trustscore sweep remains and
 normally overlaps 03:02. No Worker secret/configuration is changed by these files.

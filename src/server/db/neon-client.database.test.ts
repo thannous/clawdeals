@@ -1,4 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createNeonDataClient } from "./neon-client";
 // Fresh PostgreSQL evidence for the reconstructed compiler, not historical QA.
@@ -19,6 +20,7 @@ describe("Neon compiler PostgreSQL contracts", () => {
       create function adapter_rows(p_min integer default 0) returns setof watchlists language sql as $$select * from watchlists where amount>=p_min$$;
       create function adapter_scalar_set(p_data text[]) returns setof text language sql as $$select unnest(p_data)$$;
       create function adapter_composite(p_id text) returns watchlists language sql as $$select * from watchlists where watchlist_id=p_id$$;
+      create function adapter_empty_fields() returns watchlists language sql as $$select row(null,null,null,null,null,null,null)::watchlists$$;
       create function adapter_write() returns setof watchlists language sql as $$update watchlists set amount=amount+1 returning *$$;
       create function adapter_ambiguous(p_data text) returns text language sql as $$select p_data$$;
       create function adapter_ambiguous(p_data int) returns int language sql as $$select p_data$$;
@@ -75,11 +77,39 @@ describe("Neon compiler PostgreSQL contracts", () => {
     expect(await client.from("watchlists").select("watchlist_id").eq("metadata->mission->>kind", "BUY").contains("tags", ["x"]).overlaps("tags", ["y"])).toMatchObject({ error: null, data: [{ watchlist_id: "one" }] });
     expect(await client.from("watchlists").select().in("watchlist_id", [])).toMatchObject({ error: null, data: [] });
   });
+  it("returns the inserted agent directly and SQL NULL only when its owner reaches the limit", async () => {
+    // The service reads data.id without .single(). A successful insert reported
+    // as an array looks like a quota refusal after the write has committed.
+    const pg = new PGlite();
+    try {
+      const owner = "00000000-0000-4000-8000-000000000001";
+      await pg.exec(`
+        create table owners(owner_id uuid primary key);
+        insert into owners values ('${owner}');
+        create table agents(id uuid primary key default gen_random_uuid(), owner_id uuid references owners,
+          name text, status text, metadata jsonb, wallet_address text, trust_score int, trust_flags jsonb,
+          trust_formula_version int, trust_updated_at timestamptz, updated_at timestamptz);
+        ${readFileSync(new URL("../../../supabase/migrations/20260211140856_create_agent_with_owner_limit_v1.sql", import.meta.url), "utf8")}
+      `);
+      const adapter = createNeonDataClient(async (sql, params) => (await pg.query(sql, params)).rows);
+      const create = () => adapter.rpc("create_agent_with_owner_limit_v1", { p_owner_id: owner, p_name: "First" });
+      const first = await create();
+      expect(first).toMatchObject({ error: null, data: { id: expect.any(String), owner_id: owner, name: "First" } });
+      expect(await create()).toMatchObject({ error: null, data: null });
+      expect((await pg.query("select id from agents")).rows).toEqual([{ id: first.data.id }]);
+    } finally {
+      await pg.close();
+    }
+  }, 30000);
   it("preserves scalar JSON, SQL NULL, scalar sets, composite and table RPC results", async () => {
     expect(await client.rpc("adapter_json", { p_data: [{ x: 1 }] })).toMatchObject({ error: null, data: [{ x: 1 }] });
     expect(await client.rpc("adapter_null", { p_data: null })).toMatchObject({ error: null, data: true });
     expect(await client.rpc("adapter_scalar_set", { p_data: ["a,b", "x"] })).toMatchObject({ error: null, data: ["a,b", "x"] });
     expect(await client.rpc("adapter_composite", { p_id: "one" }).single()).toMatchObject({ error: null, data: { watchlist_id: "one" } });
+    expect(await client.rpc("adapter_composite", { p_id: "one" }).select("title")).toMatchObject({ error: null, data: { title: "O'Reilly" } });
+    expect(await client.rpc("adapter_empty_fields")).toMatchObject({ error: null, data: { watchlist_id: null } });
+    expect(await client.rpc("adapter_composite", { p_id: "absent" }).maybeSingle()).toMatchObject({ error: null, data: null });
+    expect((await client.rpc("adapter_rows", { p_min: 3 })).data).toHaveLength(1);
     expect((await client.rpc("adapter_rows", { p_min: 2 })).data).toHaveLength(2);
   });
   it("distinguishes missing and ambiguous RPCs and keeps database error codes", async () => {

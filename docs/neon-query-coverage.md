@@ -25,7 +25,9 @@ Unknown relationships and unsupported syntax fail closed. The compiler validates
 identifiers and parameterizes values. SQL JSON record conversion preserves defaults,
 SQL arrays and JSON arrays. Named RPC arguments use PostgreSQL catalog types;
 missing signatures return PGRST202, ambiguous signatures PGRST203. Scalar JSON,
-SQL NULL, composite rows and scalar/table sets keep their result shape. RPC writes
+SQL NULL, composite rows and scalar/table sets keep their result shape. A single
+composite return produces an object or null even without `.single()`. A set
+containing one row still returns an array by default. RPC writes
 remain one SQL function call. Invalid mutation single-cardinality raises inside
 the same statement, rolling back the mutation instead of silently choosing a row.
 
