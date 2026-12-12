@@ -2,7 +2,8 @@
 // Each repository keeps and pins its own copy. Run: node --test scripts/test-verify-local.mjs
 
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import childProcess, { spawn, spawnSync } from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
 import net from 'node:net';
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
@@ -642,6 +643,12 @@ describe('verify:pr', () => {
     // A PATH with every command of this one except the hidden ones, so the
     // engine's own probes find them missing (as on macOS), on Linux too.
     const pathWithout = (hidden) => {
+      // Git for Windows must stay in its installation tree to locate sh.exe.
+      if (process.platform === 'win32') {
+        return process.env.PATH.split(path.delimiter)
+          .filter((entry) => !hidden.some((name) => existsSync(path.join(entry, `${name}.exe`))))
+          .join(path.delimiter);
+      }
       const dir = mkdtempSync(path.join(scratch, 'path-'));
       for (const entry of (process.env.PATH ?? '').split(path.delimiter).filter(Boolean)) {
         let names = [];
@@ -653,10 +660,12 @@ describe('verify:pr', () => {
       }
       return dir;
     };
-    const unlocked = 'flock is not installed here: this step runs without the lock';
+    const windows = process.platform === 'win32';
+    const unlocked = windows ? 'Windows: this step runs without the lock' : 'flock is not installed here: this step runs without the lock';
     for (const hidden of [['flock', 'setpriv'], ['flock'], ['setpriv']]) {
       const repo = makeRepository();
       const env = { ...repo.env, PATH: pathWithout(hidden) };
+      if (windows) delete env.Path; // Pass a single case-insensitive PATH.
       assert.equal(hasFlock(env), !hidden.includes('flock') && hasFlock(), hidden.join(','));
       assert.equal(hasPdeathsig(env), !hidden.includes('setpriv') && hasPdeathsig(), hidden.join(','));
 
@@ -665,7 +674,7 @@ describe('verify:pr', () => {
       const passed = await verify('pr', [], { ...repo.options, env });
       assert.equal(passed.status, 0, hidden.join(','));
       assert.ok(repo.runs().includes('lint'), 'the step ran');
-      assert.equal(repo.lines.some((entry) => entry.includes(unlocked)), !hasFlock(env), `${hidden.join(',')}: ${repo.lines.join('\n')}`);
+      assert.equal(repo.lines.some((entry) => entry.includes(unlocked)), windows || !hasFlock(env), `${hidden.join(',')}: ${repo.lines.join('\n')}`);
       repo.commit('break', { 'src/a.js': 'nope\n' });
       const failed = await verify('pr', [], { ...repo.options, env });
       assert.equal(failed.status, 1, hidden.join(','));
@@ -775,12 +784,16 @@ describe('verify:release and the deploy guard', () => {
     const repo = makeRepository();
     repo.git(['checkout', '--quiet', '-b', 'feature']);
     repo.commit('feature', { 'src/b.js': '1\n' });
+    // MSYS rewrites TMPDIR to /c/... inside sh. Record the native path so
+    // the cleanup assertion observes the very directory the child checked.
+    const tmpPath = process.platform === 'win32' ? '$(cygpath -aw "$TMPDIR")' : '$TMPDIR';
     const config = readFileSync(path.join(repo.work, 'verify-local.config.json'), 'utf8')
-      .replace(JSON.stringify('echo lint >> "$RUN_LOG"'), () => JSON.stringify('echo lint:$TMPDIR >> "$RUN_LOG" && test -d "$TMPDIR"'));
+      .replace(JSON.stringify('echo lint >> "$RUN_LOG"'), () => JSON.stringify(`printf 'lint:%s\\n' "${tmpPath}" >> "$RUN_LOG" && test -d "$TMPDIR"`));
     repo.commit('tmp', { 'verify-local.config.json': config });
     assert.equal((await verify('pr', [], repo.options)).status, 0);
     const tmp = repo.runs().find((line) => line.startsWith('lint:')).slice('lint:'.length);
-    assert.ok(tmp.startsWith(path.join(repo.base, 'worktrees')), tmp);
+    assert.equal(path.relative(path.join(repo.base, 'worktrees'), path.dirname(tmp)), '', tmp);
+    assert.equal(path.extname(tmp), '.tmp');
     assert.ok(!existsSync(tmp), 'removed with the copy');
   });
 
@@ -2008,30 +2021,31 @@ describe('pre-push hook', () => {
     assert.equal(readBlobs(path.join(scratch, 'no-such-repository'), cleanGitEnv(), [{ file: 'a', object: 'b'.repeat(40) }]), null);
   });
 
-  // A git whose `cat-file --batch` fails or answers short; everything else is real git.
-  function fakeGit(repo, mode) {
-    const bin = path.join(repo.base, `fake-git-${mode}`);
-    mkdirSync(bin, { recursive: true });
-    const realGit = spawnSync(posixShell(), ['-c', 'command -v git'], { encoding: 'utf8' }).stdout.trim();
-    const batch = mode === 'fail'
-      ? 'exit 1'
-      : `"${realGit}" "$@" | head -c 60`;
-    writeFileSync(path.join(bin, 'git'), `#!/bin/sh\nif [ "$1" = cat-file ] && [ "$2" = --batch ]; then\n  ${batch}\n  exit $?\nfi\nexec "${realGit}" "$@"\n`, { mode: 0o755 });
-    return { ...repo.env, PATH: `${bin}:${process.env.PATH}` };
-  }
-
   for (const mode of ['fail', 'short']) {
-    test(`the hook blocks a push when cat-file ${mode === 'fail' ? 'fails' : 'answers short'}`, async () => {
+    test(`the hook blocks a push when cat-file ${mode === 'fail' ? 'fails' : 'answers short'}`, async (t) => {
       const repo = makeRepository();
       repo.git(['checkout', '--quiet', '-b', 'feature']);
       const fake = ['AKIA', 'ABCDEFGHIJKLMNOP'].join('');
       const sha = repo.commit('key', { 'src/config.js': `${'// padding\n'.repeat(20)}const key = "${fake}";\n` });
-      const output = [];
-      const result = await prePush('origin', `refs/heads/feature ${sha} refs/heads/feature ${ZERO}\n`, {
-        cwd: repo.work, env: fakeGit(repo, mode), log: (line) => output.push(line), error: (line) => output.push(line),
+      // Windows spawnSync cannot execute a shebang-only git shim. Inject
+      // the fault at the process boundary, keeping the real blob and Git.
+      const run = spawnSync;
+      const fault = t.mock.method(childProcess, 'spawnSync', (command, args, options) => {
+        if (command !== 'git' || args[0] !== 'cat-file' || args[1] !== '--batch') return run(command, args, options);
+        if (mode === 'fail') return run(command, [...args, '--invalid-test-flag'], options);
+        const batch = run(command, args, options);
+        assert.equal(batch.status, 0);
+        assert.ok(batch.stdout.length > 60);
+        return { ...batch, stdout: batch.stdout.subarray(0, 60) };
       });
-      assert.equal(result.status, 1, output.join('\n'));
-      assert.match(output.join('\n'), /secret scan did not run/);
+      syncBuiltinESMExports();
+      t.after(() => {
+        fault.mock.restore();
+        syncBuiltinESMExports();
+      });
+      const result = await hookRun(repo, `refs/heads/feature ${sha} refs/heads/feature ${ZERO}\n`);
+      assert.equal(result.status, 1, result.output);
+      assert.match(result.output, /git cat-file --batch failed.*secret scan did not run/);
     });
   }
 

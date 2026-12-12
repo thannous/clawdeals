@@ -16,6 +16,19 @@ function repoRootFromImportMetaUrl(url: string) {
   return path.resolve(here, "../..");
 }
 
+function installerEnv(home: string, overrides: Record<string, string | undefined> = {}) {
+  return {
+    ...process.env,
+    CLAWDEALS_API_KEY: "test_api_key",
+    CLAWDEALS_API_BASE: "https://app.clawdeals.com/api",
+    ...overrides,
+    HOME: home,
+    USERPROFILE: home,
+    APPDATA: path.join(home, "AppData", "Roaming"),
+    XDG_CONFIG_HOME: path.join(home, ".config")
+  };
+}
+
 // Note: when Node's stdout is a pipe, `console.log()` can be dropped at process exit.
 // Redirecting to real file descriptors makes output deterministic for assertions.
 // Spawning node directly (no bash) keeps Windows paths intact.
@@ -38,16 +51,8 @@ function runNodeScriptToFiles({
 
   try {
     const res = spawnSync(process.execPath, [installScript, ...scriptArgs], {
-      cwd: repoRoot,
-      env: {
-        ...process.env,
-        HOME: path.join(ioDir, "home"),
-        USERPROFILE: path.join(ioDir, "home"),
-        // Required by the installer.
-        CLAWDEALS_API_KEY: "test_api_key",
-        CLAWDEALS_API_BASE: "https://app.clawdeals.com/api",
-        ...env
-      },
+      cwd: ioDir,
+      env: installerEnv(path.join(ioDir, "home"), env),
       stdio: ["ignore", outFd, errFd],
       encoding: "utf8"
     });
@@ -132,14 +137,9 @@ function runInstallerInteractive({
 
   const cmd = `printf %s ${shq(`${choice}\n`)} | script -qec ${shq(nodeCmd)} /dev/null > ${shq(outPath)} 2> ${shq(errPath)}`;
 
-  const res = spawnSync("bash", ["-lc", cmd], {
-    cwd: repoRoot,
-    env: {
-      ...process.env,
-      HOME: homeDir,
-      CLAWDEALS_API_KEY: "test_api_key",
-      CLAWDEALS_API_BASE: "https://app.clawdeals.com/api"
-    },
+  const res = spawnSync("bash", ["-c", cmd], {
+    cwd: ioDir,
+    env: installerEnv(homeDir),
     encoding: "utf8"
   });
 
@@ -273,10 +273,26 @@ describe("scripts/mcp/install.mjs regression", () => {
   it("does not print an API key when no config target is found", () => {
     const repoRoot = repoRootFromImportMetaUrl(import.meta.url);
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "clawdeals-mcp-no-target-"));
-    const result = runInstallerRaw({ repoRoot, ioDir: dir });
+    const result = runInstallerRaw({ repoRoot, ioDir: dir, args: ["--dry-run"] });
     expect(result.code).toBe(2);
     expect(result.stdout).toContain("<your-api-key>");
     expect(result.stdout + result.stderr).not.toContain("test_api_key");
+  });
+
+  it("auto-detects Claude Desktop inside the isolated profile", () => {
+    const repoRoot = repoRootFromImportMetaUrl(import.meta.url);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "clawdeals-mcp-detect-"));
+    const configRoot = process.platform === "win32" ? "AppData/Roaming"
+      : process.platform === "darwin" ? "Library/Application Support" : ".config";
+    const config = path.join(dir, "home", configRoot, "Claude", "claude_desktop_config.json");
+    fs.mkdirSync(path.dirname(config), { recursive: true });
+    fs.writeFileSync(config, "{}");
+
+    const result = runInstallerRaw({ repoRoot, ioDir: dir, args: ["--dry-run"] });
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain(`(dry-run) would write ${config}`);
+    expect(result.stdout + result.stderr).not.toContain("test_api_key");
+    expect(fs.readFileSync(config, "utf8")).toBe("{}");
   });
 
   it("exits non-zero and does not claim success when target file is unparseable", () => {

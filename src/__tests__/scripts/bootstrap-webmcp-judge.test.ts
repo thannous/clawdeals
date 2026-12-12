@@ -87,7 +87,7 @@ describe("resolveBootstrapConfig", () => {
       sandboxUrl: PUBLIC_SANDBOX_URL,
       supabaseRef: STAGING_REF,
       serviceRoleKey: "",
-      secretsPath: "/repo/.env.webmcp-judge.local",
+      secretsPath: path.resolve("/repo", ".env.webmcp-judge.local"),
       judgeAgentId: JUDGE_AGENT_ID,
       judgeOwnerId: JUDGE_OWNER_ID
     });
@@ -319,7 +319,7 @@ describe("applyPublicSandboxBootstrap", () => {
 
     expect(store.revokeApiKeyByPrefix).toHaveBeenNthCalledWith(1, expect.objectContaining({ prefix: "seller01" }));
     expect(store.revokeApiKeyByPrefix).toHaveBeenNthCalledWith(2, expect.objectContaining({ prefix: "buyer001" }));
-    expect(secretFiles.cleanup).toHaveBeenCalledWith(handle, "/repo/.env.webmcp-judge.local");
+    expect(secretFiles.cleanup).toHaveBeenCalledWith(handle, path.resolve("/repo", ".env.webmcp-judge.local"));
     expect(secretFiles.commit).not.toHaveBeenCalled();
   });
 
@@ -437,17 +437,34 @@ describe("createSecretFileStore", () => {
     await Promise.all(tempDirs.splice(0).map((directory) => fs.rm(directory, { recursive: true, force: true })));
   });
 
-  it("uses exclusive create and enforces mode 0600", async () => {
+  async function secretPath() {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "clawdeals-webmcp-bootstrap-"));
     tempDirs.push(directory);
-    const filePath = path.join(directory, ".env.webmcp-judge.local");
+    return path.join(directory, ".env.webmcp-judge.local");
+  }
+
+  it("leaves an existing file untouched when exclusive creation fails", async () => {
+    const filePath = await secretPath();
+    await fs.writeFile(filePath, "existing");
+    await expect(createSecretFileStore().reserve(filePath)).rejects.toMatchObject({ code: "EEXIST" });
+    expect(await fs.readFile(filePath, "utf8")).toBe("existing");
+  });
+
+  it("requires a provable mode 0600 before returning a reservation", async () => {
+    const filePath = await secretPath();
     const store = createSecretFileStore();
 
+    if (process.platform === "win32") {
+      await expect(store.reserve(filePath)).rejects.toThrow(/0600/);
+      await expect(fs.stat(filePath)).rejects.toMatchObject({ code: "ENOENT" });
+      return;
+    }
+
     const handle = await store.reserve(filePath);
+    expect((await handle.stat()).mode & 0o777).toBe(0o600);
     await store.commit(handle, "SECRET=value\n");
 
     expect(await fs.readFile(filePath, "utf8")).toBe("SECRET=value\n");
     expect((await fs.stat(filePath)).mode & 0o777).toBe(0o600);
-    await expect(store.reserve(filePath)).rejects.toMatchObject({ code: "EEXIST" });
   });
 });

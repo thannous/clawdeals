@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { ESLint } from "eslint";
 
 const require = createRequire(import.meta.url);
@@ -79,12 +79,13 @@ describe("braces recursion fix through the installed Next.js lint dependency", (
   });
 
   it("retains literal, absolute, wildcard, brace and symlink root directories", () => {
+    const globRoot = fixture.split(sep).join("/");
     expect(roots()).toEqual([process.cwd()]);
-    expect(roots(fixture)).toEqual([fixture]);
-    expect(roots(`${fixture}/linked/`)).toEqual([`${fixture}/linked/`]);
-    expect(roots(`${fixture}/*`).sort()).toEqual(["alpha", "beta", "linked", "space name"].map(name => `${fixture}/${name}`).sort());
-    expect(roots(`${fixture}/{alpha,beta}`).sort()).toEqual([`${fixture}/alpha`, `${fixture}/beta`]);
-    expect(roots([`${fixture}/alpha`, null, 7, `${fixture}/beta`])).toEqual([`${fixture}/alpha`, `${fixture}/beta`]);
+    expect(roots(fixture)).toEqual([globRoot]);
+    expect(roots(`${fixture}/linked/`)).toEqual([`${globRoot}/linked/`]);
+    expect(roots(`${fixture}/*`).sort()).toEqual(["alpha", "beta", "linked", "space name"].map(name => `${globRoot}/${name}`).sort());
+    expect(roots(`${fixture}/{alpha,beta}`).sort()).toEqual([`${globRoot}/alpha`, `${globRoot}/beta`]);
+    expect(roots([`${fixture}/alpha`, null, 7, `${fixture}/beta`])).toEqual([`${globRoot}/alpha`, `${globRoot}/beta`]);
     expect(roots(`${fixture}/missing`)).toEqual([]);
   });
 
