@@ -77,7 +77,7 @@ Optionnel (SSE hors Vercel):
 ### Scheduled jobs
 
 Le Worker assure les schedules de `wrangler.jsonc`, a garder synchronises avec
-`CRON_JOBS` dans `workers/edge-router.ts` :
+`CRON_JOBS` dans `workers/neon-cron-schedule.ts` :
 
 | UTC | Traitement |
 | --- | --- |
