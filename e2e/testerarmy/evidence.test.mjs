@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -13,6 +14,9 @@ import { tmpdir } from "node:os";
 import { reserveOutput, withEvidence } from "./evidence.mjs";
 import { assertUnion, inspectReport, reportLayout, sha256 } from "./manifest.mjs";
 import { bundleRuns, verifyBundle } from "./bundle.mjs";
+
+// Opening a child of a regular file returns ENOENT on Windows.
+const blockedWriteCode = process.platform === "win32" ? "ENOENT" : "ENOTDIR";
 
 function temporary(t) {
   const root = mkdtempSync(join(tmpdir(), "clawdeals-evidence-control-"));
@@ -51,7 +55,7 @@ test("a body error survives a real manifest write failure and independent collec
   );
   assert.equal(collected, true);
   assert.equal(emitted[0].historicalEvidenceErrors[0].phase, "manifest");
-  assert.match(emitted[0].historicalEvidenceErrors[0].message, /ENOTDIR/);
+  assert.ok(emitted[0].historicalEvidenceErrors[0].message.includes(blockedWriteCode));
   assert.equal(emitted[0].primaryError.message, primary.message);
 });
 
@@ -71,7 +75,7 @@ test("a passing body fails when its artifact collection fails", async (t) => {
       () => {},
     ),
     (error) =>
-      error instanceof AggregateError && error.errors[0].code === "ENOTDIR",
+      error instanceof AggregateError && error.errors[0].code === blockedWriteCode,
   );
 });
 
@@ -84,7 +88,7 @@ test("an existing output and a symlink cannot replace an older proof", (t) => {
     readFileSync(join(root, output, "report.json"), "utf8"),
     "immutable original",
   );
-  symlinkSync(join(root, output), join(root, ".e2e", "foreign"));
+  symlinkSync(join(root, output), join(root, ".e2e", "foreign"), "junction");
   assert.throws(
     () => reserveOutput(root, ".e2e/foreign/new", "public"),
     /owned directory/,
@@ -313,7 +317,12 @@ for (const defect of [
       mkdirSync(duplicate);
       writeFileSync(join(duplicate, "trace.md"), readFileSync(trace));
     }
-    if (defect === "symlink") {
+    if (defect === "symlink" && process.platform === "win32") {
+      // Directory junctions need no developer-mode privilege on Windows.
+      const target = join(root, "unowned");
+      renameSync(folder, target);
+      symlinkSync(target, folder, "junction");
+    } else if (defect === "symlink") {
       const bytes = readFileSync(trace);
       rmSync(trace);
       writeFileSync(join(root, "unowned.md"), bytes);

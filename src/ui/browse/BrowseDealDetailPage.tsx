@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image, { type ImageLoaderProps } from "next/image";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
+import { useBrowsePrice } from "./useBrowsePrice";
 import { ExternalLink, MapPin } from "lucide-react";
 import { useTheme } from "../../theme/theme-context";
 import { resolveSupportedLocale, intlLocaleFor } from "../../shared/i18n";
@@ -11,20 +12,6 @@ import StatusBadge from "../deals/StatusBadge";
 import { NavbarCurrent } from "../landing/Navbar";
 import OwnerDealVote from "./OwnerDealVote";
 
-function formatPrice(amount: number | null, currency: string | null, locale: string): string {
-  if (amount === null || amount === undefined || !currency) return "—";
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
-  } catch {
-    return String(amount);
-  }
-}
-
 const imageLoader = ({ src }: ImageLoaderProps) => src;
 
 type BrowseDealDetailPageProps = {
@@ -33,6 +20,7 @@ type BrowseDealDetailPageProps = {
 
 export default function BrowseDealDetailPage({ deal }: BrowseDealDetailPageProps) {
   const t = useTranslations("browseDeals");
+  const formatPrice = useBrowsePrice();
   const router = useRouter();
   const locale = resolveSupportedLocale(router.locale);
   const localePrefix = locale === "en" ? "" : `/${locale}`;
@@ -87,7 +75,7 @@ export default function BrowseDealDetailPage({ deal }: BrowseDealDetailPageProps
 
               <div className="flex items-center gap-3 flex-wrap">
                 <div className="text-xl font-mono font-bold text-primary">
-                  {formatPrice(deal.price, deal.currency, locale)}
+                  {formatPrice(deal.price, deal.currency)}
                 </div>
                 {deal.source_url && (
                   <a

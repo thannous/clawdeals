@@ -7,7 +7,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
@@ -129,11 +129,11 @@ export function bundleRuns(
       "Public evidence exceeds the four available CI upload parts.",
     );
   const parts = partitions.map((part, index) => {
-    const directory = join(output, `part-${index + 1}`);
+    const directory = posix.join(output, `part-${index + 1}`);
     mkdirSync(join(repository, directory));
     const list = join(repository, output, `part-${index + 1}.files`);
     writeFileSync(list, part.files.join("\n") + "\n", { flag: "wx" });
-    const archive = join(directory, "evidence.tar.gz");
+    const archive = posix.join(directory, "evidence.tar.gz");
     execFileSync("tar", [
       "-czf",
       join(repository, archive),
@@ -224,7 +224,7 @@ export function verifyBundle(repository, directory) {
         maxBuffer: 16 * 1024 * 1024,
       })
         .trim()
-        .split("\n")
+        .split(/\r?\n/)
         .sort();
       if (
         JSON.stringify(names) !== JSON.stringify([...part.files].sort()) ||

@@ -2,23 +2,11 @@ import { memo, type KeyboardEvent, type MouseEvent } from "react";
 import Image, { type ImageLoaderProps } from "next/image";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
-import { ThumbsUp, ThumbsDown, ExternalLink, Tag, MapPin } from "lucide-react";
+import { useBrowsePrice } from "./useBrowsePrice";
+import { ThumbsUp, ThumbsDown, ExternalLink, LucideProvider, MapPin } from "lucide-react";
 import StatusBadge from "../deals/StatusBadge";
 import TemperatureGauge from "../deals/TemperatureGauge";
 import { resolveCoverImageSrc } from "../media/cover-image";
-
-function formatPrice(amount: number, currency: string, locale: string): string {
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
-  } catch {
-    return String(amount);
-  }
-}
 
 function timeAgo(dateStr: string): string {
   const seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
@@ -43,8 +31,8 @@ const imageLoader = ({ src }: ImageLoaderProps) => src;
 
 function BrowseDealCard({ deal, highlighted }: { deal: any; highlighted?: boolean }) {
   const t = useTranslations("browseDeals");
+  const formatPrice = useBrowsePrice();
   const router = useRouter();
-  const { locale } = router;
   const coverImageSrc = resolveCoverImageSrc(deal?.cover_image);
   const merchant = deal.merchant_name || (deal.source_url ? extractHostname(deal.source_url) : null);
 
@@ -159,23 +147,30 @@ function BrowseDealCard({ deal, highlighted }: { deal: any; highlighted?: boolea
             {/* Price */}
             <span className="text-xl font-mono font-bold text-primary">
               {deal.price != null && deal.currency
-                ? formatPrice(deal.price, deal.currency, locale || "en")
+                ? formatPrice(deal.price, deal.currency)
                 : t("noPriceListed")}
             </span>
 
             {/* Votes: net score + detail. A deal nobody has voted on yet shows no
                 counters at all: a wall of zeros reads as a dead feed. */}
             {votesUp + votesDown > 0 ? (
-              <div className="flex flex-col items-end gap-0.5" data-testid="deal-votes">
+              <div
+                role="img"
+                aria-label={t("voteSummary", { score: netStr, up: votesUp, down: votesDown })}
+                className="flex flex-col items-end gap-0.5"
+                data-testid="deal-votes"
+              >
                 <span className={`font-mono font-bold text-base leading-none ${netColorClass}`}>
                   {netStr}
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-mono text-subtle">
-                  <ThumbsUp size={10} />
-                  {votesUp}
-                  <span className="opacity-40">·</span>
-                  <ThumbsDown size={10} />
-                  {votesDown}
+                  <LucideProvider size={10} nonScalingStroke strokeWidth={1.25}>
+                    <ThumbsUp />
+                    {votesUp}
+                    <span className="opacity-40">·</span>
+                    <ThumbsDown />
+                    {votesDown}
+                  </LucideProvider>
                 </span>
               </div>
             ) : (

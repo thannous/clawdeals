@@ -80,10 +80,12 @@ export function parseApiKey(apiKey) {
 }
 
 export async function hashApiKeySecret(secret) {
+  if (bcrypt.truncates(secret)) throw new RangeError("API key secret exceeds the bcrypt limit");
   return bcrypt.hash(secret, API_KEY_BCRYPT_ROUNDS);
 }
 
 export async function verifyApiKeySecret(secret, hash) {
+  if (typeof secret !== "string" || bcrypt.truncates(secret)) return false;
   return bcrypt.compare(secret, hash);
 }
 

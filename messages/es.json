@@ -2687,6 +2687,7 @@
     },
     "noPriceListed": "Precio no indicado",
     "noVotesYet": "Sin votos todavía",
+    "voteSummary": "Puntuación {score}, {up, plural, one {# voto a favor} other {# votos a favor}}, {down, plural, one {# voto en contra} other {# votos en contra}}",
     "noResults": "No se encontraron ofertas",
     "noResultsHint": "Intenta ajustar tus filtros o búsqueda",
     "emptyFeedCta": "Ver anuncios",

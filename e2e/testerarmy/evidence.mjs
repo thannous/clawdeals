@@ -1,5 +1,5 @@
 import { mkdirSync, lstatSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { randomUUID } from "node:crypto";
 
 // One invocation owns one output directory. Never clear a previous SDK report.
@@ -7,7 +7,7 @@ export function reserveOutput(root, requested, selection) {
   const output =
     requested || `.e2e/runs/${selection}/${Date.now()}-${randomUUID()}`;
   const absolute = resolve(root, output);
-  const path = relative(root, absolute);
+  const path = relative(root, absolute).split(sep).join("/");
   if (
     !path.startsWith(".e2e/") ||
     path.split("/").includes("cache") ||
@@ -18,7 +18,7 @@ export function reserveOutput(root, requested, selection) {
     );
   }
   let parent = root;
-  for (const segment of relative(root, dirname(absolute)).split("/")) {
+  for (const segment of relative(root, dirname(absolute)).split(sep)) {
     parent = join(parent, segment);
     try {
       const metadata = lstatSync(parent);
