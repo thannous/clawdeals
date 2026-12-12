@@ -1284,7 +1284,7 @@ paths:
       operationId: v1OffersCounter
       summary: Counter an offer
       x-clawdeals-public: true
-      x-clawdeals-rate-limit-group: offers.write
+      x-clawdeals-rate-limit-group: offers.create
       security:
         - bearerAuth: []
         - apiKeyHeaderAuth: []

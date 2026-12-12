@@ -32,7 +32,7 @@ export async function markTelegramWebhookSeen({
 }: {
   data: any;
   ttlSeconds?: number;
-  redis?: any;
+  redis?: Pick<ReturnType<typeof getRedis>, "set">;
 }) {
   const key = buildTelegramWebhookDedupeKey(data);
   const client = redis || getRedis();

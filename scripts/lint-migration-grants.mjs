@@ -155,10 +155,14 @@ function privilegesAtEnd(statements, at, kind, name) {
   return held;
 }
 
-/** Problems of one migration: one entry per object missing RLS or an explicit service_role grant. */
+/** Static migration checks for constraints, RLS and explicit service_role grants. */
 export function lintMigration(sql) {
   const text = maskSql(sql);
   const problems = [];
+  const statementsWithoutNames = text.replace(/"(?:[^"]|"")*"/g, '""');
+  if (/\balter\s+table\b[^;]*\badd\s+constraint\s+if\s+not\s+exists\b/i.test(statementsWithoutNames)) {
+    problems.push("PostgreSQL rejects ADD CONSTRAINT IF NOT EXISTS. Guard the ALTER TABLE using pg_constraint with conrelid and conname.");
+  }
   // Tables and views made public in this migration, by name; the last creation counts
   // (a drop and re-create discards earlier RLS and grants).
   const created = new Map();
@@ -271,7 +275,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const problems = lintMigrations(dir);
   for (const problem of problems) console.error(`lint-migration-grants: ${problem}`);
   if (problems.length) {
-    console.error(`lint-migration-grants: ${problems.length} problem(s). Enable RLS and grant explicitly to service_role (and to any other role the table needs).`);
+    console.error(`lint-migration-grants: ${problems.length} problem(s).`);
     process.exit(1);
   }
   console.log("lint-migration-grants: every public table created by a checked migration enables RLS and grants service_role explicitly.");

@@ -302,6 +302,7 @@ function restTool({ name, inputSchema, method, path, group, intro = "", queryExa
   const isWrite = method !== "GET";
   return {
     name,
+    rest: { method, path, group },
     description: `${intro}REST: ${method} ${path}${queryExample} (rate_limit_group=${group})`,
     inputSchema,
     isWrite,

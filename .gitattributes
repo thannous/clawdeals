@@ -1,4 +1,5 @@
 e2e/ui/webmcp.spec.ts whitespace=cr-at-eol
+src/server/services/thread-events.ts whitespace=cr-at-eol
 scripts/verify-local*.mjs text eol=lf
 scripts/test-verify-local.mjs text eol=lf
 verify-local.config.json text eol=lf

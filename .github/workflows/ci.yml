@@ -66,6 +66,9 @@ jobs:
       - name: Validate skill pack
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:skill:pack
+      - name: Repository and deployment contracts
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:contracts
       - name: Validate public skill files
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:skill:public

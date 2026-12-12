@@ -2,7 +2,16 @@ import { assertRehearsalEffectAllowed } from "../config/rehearsal";
 import { Redis } from "@upstash/redis";
 import { getNumberEnv } from "../config/env";
 
-let redisClient;
+type ExpiringSetOptions = Extract<
+  Parameters<Redis["set"]>[2],
+  { ex: number } | { px: number } | { exat: number } | { pxat: number }
+>;
+
+type TransientRedis = Omit<Redis, "set"> & {
+  set<T>(key: string, value: T, options: ExpiringSetOptions): Promise<"OK" | T | null>;
+};
+
+let redisClient: Redis | undefined;
 
 function resolveUpstashTimeoutMs() {
   // Redis is used in request paths (auth cache, SSE, idempotency, etc.). Avoid long hangs
@@ -19,7 +28,7 @@ function resolveUpstashTimeoutMs() {
   }
 }
 
-export function getRedis() {
+export function getRedis(): TransientRedis {
   assertRehearsalEffectAllowed("redis/upstash");
   if (!redisClient) {
     const timeoutMs = resolveUpstashTimeoutMs();

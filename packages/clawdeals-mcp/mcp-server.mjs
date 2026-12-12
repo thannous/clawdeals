@@ -5,6 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 
 import { TOOLS, executeTool } from "./mcp/tools.mjs";
 import { registerConnectSetupTool } from "./mcp/connect-setup.mjs";
+import { version } from "./mcp/version.mjs";
 
 class ClawdealsMcpServer extends McpServer {
   createToolError(errorMessage) {
@@ -32,7 +33,7 @@ async function main() {
 
   const server = new ClawdealsMcpServer({
     name: "clawdeals",
-    version: "0.2.3"
+    version
   });
 
   registerConnectSetupTool(server);

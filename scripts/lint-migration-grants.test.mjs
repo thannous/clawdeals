@@ -3,10 +3,19 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { RULE_AFTER, lintMigration, lintMigrations } from "./lint-migration-grants.mjs";
 
 const passing = {
+  guardedConstraint: `do $$ begin
+    if not exists (select 1 from pg_constraint where conrelid = 'public.items'::regclass and conname = 'positive') then
+      alter table public.items add constraint positive check (n > 0);
+    end if;
+  end $$;`,
+  constraintLookalikes: `-- alter table public.items add constraint if not exists invalid
+    alter table public.items add column if not exists label text default 'add constraint if not exists';
+    alter table public.items add constraint "add constraint if not exists" unique (label);`,
   plain: `create table public.items (id uuid primary key);
 alter table public.items enable row level security;
 grant select, insert, update, delete on table public.items to service_role;`,
@@ -67,6 +76,16 @@ do $$ declare n int; begin select count(*) into n from public.items; end $$;`,
 };
 
 const failing = {
+  invalidConstraintGuard: [
+    `ALTER TABLE IF EXISTS ONLY public.items ADD /* guard */ CONSTRAINT
+       IF NOT EXISTS positive CHECK (n > 0);`,
+    /ADD CONSTRAINT IF NOT EXISTS/,
+  ],
+  invalidConstraintInBlock: [
+    `do $$ begin alter table private.items add column if not exists n int,
+      add constraint if not exists positive check (n > 0); end $$;`,
+    /ADD CONSTRAINT IF NOT EXISTS/,
+  ],
   noGrant: [
     `create table public.items (id int);
 alter table public.items enable row level security;`,
@@ -244,5 +263,5 @@ test("only migrations after RULE_AFTER are checked", () => {
 });
 
 test("the repository migrations pass", () => {
-  assert.deepEqual(lintMigrations(new URL("../supabase/migrations", import.meta.url).pathname), []);
+  assert.deepEqual(lintMigrations(fileURLToPath(new URL("../supabase/migrations", import.meta.url))), []);
 });

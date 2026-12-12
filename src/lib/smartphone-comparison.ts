@@ -76,23 +76,47 @@ function comparisonFact(item: ComparisonItem): ComparisonFact {
   };
 }
 
-/** Compares one declared metric, never overall quality, authenticity or runtime.
- * Photos only affect descriptive counts; they never affect the ranking.
- * Missing values remain null and ties remain explicit. */
-export function deriveComparison(items: ComparisonItem[], priority: ComparisonPriority): ComparisonResult {
+type Ranking = {
+  comparison: ComparisonResult;
+  gaps: Array<{ listing_id: string; gap: number }>;
+};
+
+function rankComparison(items: ComparisonItem[], priority: ComparisonPriority): Ranking {
   const facts = items.map(comparisonFact);
-  const result = (status: ComparisonResult["status"], blockedIds: string[] = [], winnerIds: string[] = []): ComparisonResult => ({ priority, status, winnerIds, facts, blockedIds });
-  if (items.length < 2 || items.length > MAX_SMARTPHONE_COMPARISON_ITEMS || new Set(items.map((item) => item.listing_id)).size !== items.length) return result("needs_selection");
+  const blocked = (status: Exclude<ComparisonResult["status"], "ranked" | "tie">, blockedIds: string[] = []): Ranking => ({
+    comparison: { priority, status, winnerIds: [], facts, blockedIds },
+    gaps: []
+  });
+  if (items.length < 2 || items.length > MAX_SMARTPHONE_COMPARISON_ITEMS || new Set(items.map((item) => item.listing_id)).size !== items.length) return blocked("needs_selection");
   const unavailable = items.filter((item) => item.availability !== "available" || !item.listing || item.listing.listing_id !== item.listing_id).map((item) => item.listing_id);
-  if (unavailable.length) return result("unavailable", unavailable);
+  if (unavailable.length) return blocked("unavailable", unavailable);
   const missingCurrency = facts.filter((fact) => fact.currency === null).map((fact) => fact.listing_id);
-  if (missingCurrency.length) return result("incomplete", missingCurrency);
-  if (new Set(facts.map((fact) => fact.currency)).size !== 1) return result("different_currencies", items.map((item) => item.listing_id));
+  if (missingCurrency.length) return blocked("incomplete", missingCurrency);
+  if (new Set(facts.map((fact) => fact.currency)).size !== 1) return blocked("different_currencies", items.map((item) => item.listing_id));
+
   const metric = priority === "budget" ? "price_amount" : priority === "battery" ? "battery_health_percent" : "issue_count";
-  const incomplete = facts.filter((fact) => fact[metric] === null).map((fact) => fact.listing_id);
-  if (incomplete.length) return result("incomplete", incomplete);
-  const values = facts.map((fact) => fact[metric] as number);
+  const incomplete: string[] = [];
+  const values: number[] = [];
+  for (const fact of facts) {
+    const value = fact[metric];
+    if (value === null) incomplete.push(fact.listing_id);
+    else values.push(value);
+  }
+  if (incomplete.length) return blocked("incomplete", incomplete);
   const best = priority === "battery" ? Math.max(...values) : Math.min(...values);
-  const winners = facts.filter((fact) => fact[metric] === best).map((fact) => fact.listing_id);
-  return result(winners.length > 1 ? "tie" : "ranked", [], winners);
+  const gaps = facts.map(({ listing_id }, index) => ({ listing_id, gap: Math.abs(values[index] - best) }));
+  const winnerIds = gaps.filter(({ gap }) => gap === 0).map(({ listing_id }) => listing_id);
+  return {
+    comparison: { priority, status: winnerIds.length > 1 ? "tie" : "ranked", winnerIds, facts, blockedIds: [] },
+    gaps
+  };
+}
+
+export function deriveComparison(items: ComparisonItem[], priority: ComparisonPriority): ComparisonResult {
+  return rankComparison(items, priority).comparison;
+}
+
+export function comparisonGaps(items: ComparisonItem[], priority: ComparisonPriority) {
+  const { comparison, gaps } = rankComparison(items, priority);
+  return { status: comparison.status, gaps };
 }
