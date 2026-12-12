@@ -5,7 +5,17 @@ ready for a production cutover on **5 December 2026**, Europe/Paris. Preparation
 does not switch production early. The execution time and final go/no-go must be
 confirmed for the cutover window, against the actual candidate and evidence.
 
-## Current baseline
+## Resumption on 12 December 2026
+
+The 5 December window has elapsed. Keep Supabase as the configured default.
+The branch now includes main through `c856655743a0` and the
+[protected checkout rehearsal](./neon-schema-composition.md#protected-checkout-rehearsal).
+The configured source hostname did not resolve from the Windows checkout.
+Reconfirm the source project, its reachable endpoint and the isolated Neon
+target before collecting new schema, role and parity evidence. A new window
+and explicit approval are required before any production switch.
+
+## Historical baseline
 
 The migration implementation is on `feat/neon-rebuild-20261105`. The 9 November
 resumption first incorporated `origin/main` at `ccf90a788c63`, preserving the

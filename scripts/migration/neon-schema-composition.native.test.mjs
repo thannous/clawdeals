@@ -6,6 +6,7 @@ import net from "node:net";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { checkoutReview } from "./neon-protected-checkout.mjs";
 const PROFILE="/Users/timax/Projects/clawdeals-migration-backups/network-fixture/pg-unix-only.sb";
 const PROFILE_SHA="f4350ece95071edeef719e34591555fc347586de9e0290b1e5780eb527900cf7";
 const ROOT="/private/tmp/cd-pg-proof-xp3zflsn";
@@ -146,8 +147,8 @@ SELECT json_build_object(
   report.object_inventory.application_extension_members=before.extension_members;
   if(before.extension_members!==0)throw new Error("Unexpected extension-owned application relation");
   report.stages.push({stage:"source-stable-object-inventory-before-overlays",status:"passed"});
-  function candidate(file,user="fixture_admin") {
-   let text=fs.readFileSync(`scripts/migration/${file}`,"utf8");if((text.match(/^ROLLBACK;/gm)||[]).length!==1)throw new Error("Candidate final rollback contract changed");
+  function candidate(file,user="fixture_admin",text=fs.readFileSync(`scripts/migration/${file}`,"utf8")) {
+   if((text.match(/^ROLLBACK;/gm)||[]).length!==1)throw new Error("Candidate final rollback contract changed");
    text=text.replace(/^ROLLBACK;[^\n]*$/m,"COMMIT; -- isolated composition test only");return sql(text,{user,stage:file});
   }
   stage("queue-overlay-before-business-calls",()=>candidate("neon-queue-runtime.sql","schema_restore"));
@@ -162,6 +163,7 @@ SELECT json_build_object(
    if(rejected.status===0)throw new Error("Changed source policy was accepted");
   }
   stage("retire-exact-source-deny-policies",()=>candidate("neon-source-policy-retirement.sql"));
+  stage("protected-checkout-after-historical-policies",()=>candidate("neon-protected-checkout-role-plan.sql","fixture_admin",checkoutReview()));
   stage("drop-fixture-only-bootstrap-roles",()=>admin("DROP ROLE anon; DROP ROLE authenticated; DROP ROLE service_role;","drop-fixture-bootstrap-roles"));
   report.bootstrap_roles_remaining=JSON.parse(admin("SELECT coalesce(json_agg(rolname),'[]'::json) FROM pg_roles WHERE rolname IN ('anon','authenticated','service_role');","bootstrap-role-absence").stdout.trim());
   if(report.bootstrap_roles_remaining.length)throw new Error("Fixture bootstrap role remains");

@@ -1,6 +1,36 @@
 # Production Clawdeals schema-only composition, 2026-11-05
 
-## Scope and outcome
+## Protected checkout rehearsal
+
+On 12 December the branch incorporated the protected checkout migration from
+main. The confined harness now runs an additional review after retiring the
+historical deny policies and before dropping the three fixture roles. The
+November results below predate this change. Rerun the full confined test with
+its private inputs before claiming that the combined schema passes.
+
+Run the smaller fixture from the repository root as an unprivileged user on
+a Unix host with PostgreSQL 17 and pgcrypto installed.
+
+```sh
+PG_FIXTURE_BIN="$(pg_config --bindir)" node --test scripts/migration/neon-protected-checkout.native.test.mjs
+```
+
+The fixture starts a private socket-only cluster, checks ten historical RPC
+definitions against the role review, and reproduces the missing transaction
+lock permission. It runs the SHA-bound repository migration in a transaction
+with the replacement ACLs. The rendered plan rolls back by default. Only the
+disposable test copies commit it. The plan refuses an existing checkout schema,
+populated escrows, elevated app privileges and changed baseline functions.
+
+The restricted login exercises synthetic delivery, replay, disputes, refunds,
+inspection expiry and payout, including ledger and attribution triggers.
+The app remains a trusted backend with direct write permissions. Participant
+authorization still requires API tests. This fixture uses reduced upstream
+tables and no hosted database, payment provider or source rows. For a fresh
+source already containing checkout, inventory the actual schema, policies,
+triggers and rows instead of applying this historical overlay again.
+
+## Historical scope and outcome
 
 This is a local **production-schema-only** integration investigation, not a data
 migration, deployment, final restore approval or passing release gate. It does not
